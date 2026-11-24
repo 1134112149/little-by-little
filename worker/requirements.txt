@@ -1,0 +1,4 @@
+docling>=2.70,<3
+transformers>=4.49,<5
+supabase>=2.14,<3
+requests>=2.32,<3

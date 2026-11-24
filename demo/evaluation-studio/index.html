@@ -1,0 +1,3967 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Little AI · 评测中心 — 10用户固定合成Demo</title>
+<style>
+:root{--ink:#242539;--sub:#74768c;--muted:#9c9fb1;--line:#e8e5f0;--bg:#f7f7fb;--white:#fff;--primary:#8065bf;--primaryDark:#674aa8;--soft:#f2eefb;--mint:#5aa99b;--peach:#dfaa81;--red:#d46d7b;--blue:#7b9fc8;--side:#fff;--shadow:0 6px 25px rgba(46,31,86,.035)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC",Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}.app{display:flex;min-height:100vh}.sidebar{width:249px;flex:0 0 249px;background:var(--side);border-right:1px solid var(--line);padding:28px 17px 20px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh;z-index:10}.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.brand-icon{height:41px;width:41px;border-radius:13px;background:linear-gradient(145deg,#d7caf4,#977bd1);display:grid;place-items:center;font-size:25px;color:white;box-shadow:0 6px 14px rgba(145,114,200,.22)}.brand strong{font-size:18px;letter-spacing:-.5px}.brand small{display:block;color:var(--sub);font-size:10px;font-weight:600;letter-spacing:.8px;margin-top:-1px}.nav-heading{font-size:10px;letter-spacing:1.9px;text-transform:uppercase;color:#aaacc0;font-weight:750;padding:0 14px;margin:4px 0 7px}.nav-items{display:grid;gap:4px}.nav-item{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:12px;background:transparent;color:#72758b;font-weight:600;font-size:13px;border:1px solid transparent;text-align:left;transition:.16s}.nav-item .ico{width:21px;display:inline-flex;justify-content:center;font-size:17px;font-weight:400}.nav-item.active{background:#f0ebfb;color:#7253aa;border-color:#ede4fb}.nav-item:hover{background:#f8f5fd}.side-note{margin-top:auto;border-radius:16px;background:linear-gradient(140deg,#f6f3fc,#f3f6fa);padding:17px 15px;border:1px solid #ede7f8}.side-note b{display:block;font-size:12px;margin-bottom:6px}.side-note p{font-size:11px;color:var(--sub);margin:0}.sidebar-foot{padding:0 9px;color:#9695a8;font-size:10px}.main{flex:1;min-width:0}.topbar{height:79px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px;position:sticky;top:0;z-index:7;backdrop-filter:blur(12px)}.crumb{font-weight:700;font-size:14px}.crumb small{color:#999caf;margin-left:10px;font-weight:500}.top-controls{display:flex;align-items:center;gap:10px}.tag{border:1px solid #eee8f7;border-radius:999px;padding:6px 10px;color:#896baa;background:#faf7ff;font-size:11px;font-weight:700;white-space:nowrap}.tag.warn{background:#fff7ed;border-color:#f8e7ce;color:#b88449}.tag.good{background:#eef9f3;border-color:#dcf2e6;color:#438c73}.tag.bad{background:#fff1f2;border-color:#f8dce1;color:#c36f7d}.select{background:#fff;border:1px solid #e3deec;border-radius:10px;padding:9px 30px 9px 11px;max-width:156px;color:#55556b;font-size:12px;outline:none}.btn{border:1px solid #ded7ec;background:white;color:#685987;border-radius:11px;padding:9px 13px;font-size:12px;font-weight:700;white-space:nowrap}.btn:hover{border-color:#aa92d8;background:#faf8fe}.btn.primary{background:var(--primary);border-color:var(--primary);color:white}.btn.primary:hover{background:var(--primaryDark)}.content{padding:31px 38px 56px;max-width:1590px;margin:auto}.page-title{font-size:25px;font-weight:800;letter-spacing:-1px;margin:0 0 4px}.page-sub{color:var(--sub);font-size:12px;margin:0 0 21px}.banner{border:1px solid #e6dbf6;background:linear-gradient(111deg,#f3eefc 0%,#fbf9ff 68%,#f7f9fd);border-radius:20px;padding:23px 27px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:25px;position:relative;overflow:hidden}.banner:after{content:"";position:absolute;width:200px;height:200px;right:85px;top:-120px;border-radius:50%;border:32px solid #eae1fa;opacity:.6;pointer-events:none}.banner h2{margin:0 0 8px;font-size:21px}.banner p{margin:0;color:#77728d;font-size:12px;max-width:720px;line-height:1.75}.banner-right{z-index:1;display:flex;gap:8px;align-items:center;flex-shrink:0}.pill{font-size:11px;border:1px solid #e5dced;background:white;color:#8d6cb6;padding:8px 12px;border-radius:999px;white-space:nowrap;font-weight:650}.grid{display:grid;gap:16px}.kpi{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.metric{padding:19px 21px;min-height:131px}.metric-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.metric-label{font-size:12px;color:#78788c;font-weight:600}.metric-icon{display:grid;place-items:center;font-size:17px;width:31px;height:31px;border-radius:10px;background:#f4effa;color:#8664b7}.metric-value{font-size:29px;letter-spacing:-1.3px;line-height:1.2;font-weight:800}.metric-value small{font-size:12px;font-weight:600;letter-spacing:0;color:#9c9dad}.metric-foot{font-size:10.5px;color:#999bad;margin-top:8px}.cols-2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.cols-half{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:20px 22px;min-width:0}.panel-head{display:flex;align-items:start;justify-content:space-between;gap:9px;margin-bottom:20px}.panel h3{font-size:14px;margin:0;font-weight:800}.panel .subtitle{font-size:11px;color:#9b9bac;margin-top:4px}.caption{font-size:10px;color:#a4a4b0}.chart{height:210px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.legend{display:flex;gap:14px;flex-wrap:wrap;color:#82849a;font-size:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:5px;vertical-align:middle}.row{display:flex;align-items:center;gap:10px}.space{justify-content:space-between}.progress{height:7px;border-radius:999px;background:#eeeaf3;overflow:hidden;flex:1}.bar{height:100%;border-radius:999px;background:#a78bcc;transition:.2s}.progress-row{display:grid;grid-template-columns:130px minmax(0,1fr) 53px;gap:12px;align-items:center;margin:17px 0;font-size:11.5px}.progress-row strong{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}.funnel{display:flex;gap:10px;align-items:stretch}.funnel > div{flex:1;border:1px solid #ede9f3;border-radius:12px;background:#faf9fd;padding:17px 8px;text-align:center}.funnel big{display:block;font-size:25px;font-weight:800}.funnel span{display:block;color:#9998a9;font-size:10px}.funnel .arrow{display:flex;align-items:center;color:#c2b6d5;font-size:21px}.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}.data-table th{color:#9999aa;font-size:10px;font-weight:750;padding:12px 12px;border-bottom:1px solid #edeaf2;background:#fcfbfe}.data-table td{padding:14px 12px;font-size:11.5px;color:#646478;border-bottom:1px solid #f1eef5}.data-table tbody tr:hover{background:#fbf9ff}.data-table tbody tr:last-child td{border-bottom:0}.data-table .dark{color:#37334d;font-weight:700}.clickable{cursor:pointer}.name-line{display:flex;align-items:center;gap:10px}.avatar{width:31px;height:31px;display:grid;place-items:center;color:white;border-radius:10px;font-size:10px;font-weight:800}.status{font-size:10px;font-weight:700;padding:5px 8px;border-radius:8px;display:inline-block;background:#f1eef9;color:#8064b2}.status.success,.status.ready,.status.completed{background:#ecf8f2;color:#429a7c}.status.failed,.status.rejected{background:#fff0f1;color:#ce7780}.status.queued,.status.pending,.status.processing,.status.review_required{background:#fff5e8;color:#bf8c55}.section-heading{display:flex;justify-content:space-between;align-items:center;margin:27px 0 13px}.section-heading h2{font-size:16px;margin:0}.tiny{color:#a19bac;font-size:10px}.link{color:#8464c0;font-size:11px;font-weight:700;text-decoration:none}.sparkline{height:32px;width:94px}.user-detail{background:linear-gradient(110deg,#f8f5fd,#fff);border:1px solid #ece6f3;border-radius:15px;padding:20px;margin-bottom:16px}.chip-row{display:flex;gap:9px;flex-wrap:wrap}.chip{border:1px solid #e7e0f0;border-radius:8px;color:#85739d;padding:6px 10px;font-size:10px;background:#fff}.user-stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin-top:17px}.user-stat{padding:12px 13px;border:1px solid #eee9f4;background:#fff;border-radius:11px}.user-stat b{font-size:19px;display:block}.user-stat small{color:#aaa2b0;font-size:10px}.heatmap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.heat-day{text-align:center;font-size:10px;color:#a4a0ae}.heat-cell{height:31px;width:37px;border-radius:8px;border:1px solid #ece8f0;margin-bottom:6px}.chartbars{display:grid;gap:13px}.chartrow{display:grid;grid-template-columns:88px 1fr 62px;gap:9px;align-items:center;font-size:11px}.chartrow .progress{height:12px}.table-title{font-size:13px;font-weight:800}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{background:#fff;border:1px solid #ebe5f2;border-radius:10px;padding:8px 14px;color:#827d97;font-size:11px;font-weight:700}.tab.active{background:#eee7fb;border-color:#d6c7ee;color:#7958ac}.source-box{padding:14px;background:#fbfaff;border:1px solid #ece7f4;border-radius:11px;margin-top:13px;font-size:11px;color:#777189}.source-box b{color:#40384b}.drawer-backdrop{position:fixed;inset:0;background:rgba(22,20,43,.30);z-index:40;display:none;justify-content:end}.drawer-backdrop.open{display:flex}.drawer{background:#fff;width:min(505px,100%);height:100vh;overflow-y:auto;padding:26px 26px 40px;box-shadow:-15px 0 45px rgba(19,11,38,.09)}.drawer-head{display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid #eae6f0;padding-bottom:17px;margin-bottom:19px}.drawer-head h2{font-size:18px;margin:0 0 6px}.close{background:#faf8fd;border:1px solid #ebe5f0;border-radius:9px;width:31px;height:31px;color:#8479a0}.detail-line{display:grid;grid-template-columns:115px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid #f2eef6;font-size:11.5px}.detail-line span{color:#a1a0af}.step{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;margin-bottom:11px;padding:11px;background:#faf9fd;border-radius:10px;font-size:11px}.step-num{height:24px;width:24px;background:#ebe2f9;color:#805bb3;display:grid;place-items:center;border-radius:50%;font-weight:700}.empty{padding:22px;color:#a1a0ae;text-align:center;font-size:12px}.footnote{border-top:1px solid #ece7f2;padding:20px 0 8px;color:#9996a8;font-size:11px;margin-top:24px;line-height:1.8}.sample{background:#fff8e9;border:1px solid #f3e3bc;color:#947644;border-radius:10px;padding:10px 14px;font-size:11px;margin-bottom:18px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.review-card{border:1px solid #eae5f0;border-radius:15px;padding:18px;background:#fff}.review-card b{font-size:25px}.review-card label{display:block;font-size:10px;color:#9690a9}.review-card p{font-size:11px;color:#777789}.callout{background:#f5f0fc;border:1px solid #e7dbf5;border-radius:14px;padding:17px;font-size:12px;line-height:1.85;color:#77728b;margin-top:16px}.callout strong{color:#46335a}.top-mobile{display:none}.muted{color:#9a94a7}.big-number{font-size:24px;font-weight:800}.footer-note{font-size:10px;color:#a5a1af;margin-top:11px}.error-text{color:#ca687e}.good-text{color:#4b9d83}
+@media(max-width:1180px){.sidebar{width:208px;flex-basis:208px}.content{padding:24px}.topbar{padding:0 24px}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.cols-2{grid-template-columns:1fr}.metric{min-height:117px}.user-stat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.app{display:block}.sidebar{position:relative;height:auto;width:100%;padding:14px 16px;gap:12px;border-right:none;border-bottom:1px solid var(--line)}.brand{padding:0}.nav-heading,.side-note,.sidebar-foot{display:none}.nav-items{display:flex;overflow:auto;white-space:nowrap}.nav-item{padding:8px 11px;min-width:max-content}.main{min-width:0}.topbar{position:relative;height:auto;gap:12px;padding:12px 17px;flex-wrap:wrap}.top-controls{width:100%;gap:5px;flex-wrap:wrap}.content{padding:20px 15px}.banner{padding:19px}.banner-right{display:none}.kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:13px}.metric-value{font-size:24px}.panel{padding:16px}.cols-half{grid-template-columns:1fr}.user-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.funnel{flex-wrap:wrap}.funnel>div{min-width:100px}.funnel .arrow{display:none}.review-grid{grid-template-columns:1fr}.progress-row{grid-template-columns:110px 1fr 46px}.page-title{font-size:22px}}
+</style></head><body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-icon">✿</div><div><strong>Little AI</strong><small>EVALUATION STUDIO</small></div></div>
+ <div><div class="nav-heading">运营观察</div><div class="nav-items" id="nav">
+  <button class="nav-item active" data-page="overview"><span class="ico">▦</span>运营总览</button>
+  <button class="nav-item" data-page="users"><span class="ico">♧</span>用户与工作台</button>
+  <button class="nav-item" data-page="rag"><span class="ico">▤</span>RAG 知识库</button>
+  <button class="nav-item" data-page="agents"><span class="ico">✦</span>Workflow / Agent</button>
+  <button class="nav-item" data-page="eval"><span class="ico">◉</span>评测实验室</button>
+  <button class="nav-item" data-page="traces"><span class="ico">≡</span>运行轨迹</button>
+  <button class="nav-item" data-page="safety"><span class="ico">◇</span>安全与审批</button>
+ </div></div>
+ <div class="side-note"><b>冻结演示数据</b><p>10 位虚构用户 · 7 天样本</p><p style="margin-top:8px">不连接真实 Supabase / DeepSeek，不发生请求和写入。</p></div>
+ <div class="sidebar-foot">Little by Little · V1.7 Concept<br/>© 2026 Fixed Dataset</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">AI 评测中心 <small>/ <span id="crumb">运营总览</span></small></div><div class="top-controls">
+ <span class="tag warn">固定合成 Demo · 非真实成绩</span>
+ <span class="tag">11/17–11/23</span>
+ <select id="userFilter" class="select" aria-label="选择用户"><option value="all">全部 10 位用户</option></select>
+ <button class="btn" id="exportBtn">⤓ 导出冻结数据</button>
+ </div></header>
+ <div class="content"><div id="view"></div><div class="footnote">数据声明：本原型只使用内嵌的、冻结的虚构数据，统计指标由同一数据集计算；没有真实用户、实时 API、模型调用或费用发生。每个运行结果均为事先标注的演示记录，不能用于简历中声称“实测提升”。 <br/>示例统计周期：2026-11-17 至 2026-11-23（UTC+8）。数据来源：fixed_demo_data.json。</div></div>
+</main></div>
+<div class="drawer-backdrop" id="overlay"><div class="drawer"><div class="drawer-head"><div><h2 id="detailTitle">运行详情</h2><small style="color:#a4a2b1" id="detailSub">固定演示记录</small></div><button class="close" id="closeDrawer">✕</button></div><div id="detailContent"></div></div></div>
+<script>const DATA={
+  "meta": {
+    "title": "Little by Little V1.7 Evaluation Studio",
+    "type": "FIXED_SYNTHETIC_DEMO",
+    "demo": true,
+    "period_start": "2026-11-17",
+    "period_end": "2026-11-23",
+    "as_of": "2026-11-24T00:00:00+08:00",
+    "note": "十位完全虚构用户及合成行为记录，仅用于界面/指标口径评审；绝非真实用户测试或真实运行成绩。",
+    "generator": "固定值和确定性公式；生成后写入 JSON，浏览器无随机模拟、无网络请求"
+  },
+  "users": [
+    {
+      "id": "U01",
+      "name": "小禾",
+      "focus": "AI 产品学习",
+      "role": "学生 / 科研",
+      "initials": "ZH",
+      "learning_progress": 38,
+      "weekly_focus_goal_hours": 10,
+      "monthly_budget_cny": 1500,
+      "color": "#A892D9"
+    },
+    {
+      "id": "U02",
+      "name": "子衿",
+      "focus": "算法研究",
+      "role": "研究生",
+      "initials": "ZJ",
+      "learning_progress": 47,
+      "weekly_focus_goal_hours": 12,
+      "monthly_budget_cny": 2000,
+      "color": "#8FA7D1"
+    },
+    {
+      "id": "U03",
+      "name": "小满",
+      "focus": "数据分析",
+      "role": "实习生",
+      "initials": "XM",
+      "learning_progress": 56,
+      "weekly_focus_goal_hours": 14,
+      "monthly_budget_cny": 2500,
+      "color": "#B5A1C8"
+    },
+    {
+      "id": "U04",
+      "name": "杉杉",
+      "focus": "前端开发",
+      "role": "开发者",
+      "initials": "SS",
+      "learning_progress": 65,
+      "weekly_focus_goal_hours": 16,
+      "monthly_budget_cny": 3000,
+      "color": "#95B8AE"
+    },
+    {
+      "id": "U05",
+      "name": "阿岚",
+      "focus": "考研复习",
+      "role": "备考学生",
+      "initials": "AL",
+      "learning_progress": 74,
+      "weekly_focus_goal_hours": 18,
+      "monthly_budget_cny": 3500,
+      "color": "#D0A8AC"
+    },
+    {
+      "id": "U06",
+      "name": "星野",
+      "focus": "语言学习",
+      "role": "自由职业",
+      "initials": "XY",
+      "learning_progress": 83,
+      "weekly_focus_goal_hours": 10,
+      "monthly_budget_cny": 1500,
+      "color": "#8F9FCE"
+    },
+    {
+      "id": "U07",
+      "name": "桃子",
+      "focus": "健康习惯",
+      "role": "设计师",
+      "initials": "TZ",
+      "learning_progress": 39,
+      "weekly_focus_goal_hours": 12,
+      "monthly_budget_cny": 2000,
+      "color": "#C7A5C9"
+    },
+    {
+      "id": "U08",
+      "name": "言舟",
+      "focus": "职业准备",
+      "role": "求职者",
+      "initials": "YZ",
+      "learning_progress": 48,
+      "weekly_focus_goal_hours": 14,
+      "monthly_budget_cny": 2500,
+      "color": "#95B1A0"
+    },
+    {
+      "id": "U09",
+      "name": "松露",
+      "focus": "论文写作",
+      "role": "科研助理",
+      "initials": "SL",
+      "learning_progress": 57,
+      "weekly_focus_goal_hours": 16,
+      "monthly_budget_cny": 3000,
+      "color": "#C7B18B"
+    },
+    {
+      "id": "U10",
+      "name": "青柠",
+      "focus": "日常规划",
+      "role": "教师",
+      "initials": "QN",
+      "learning_progress": 66,
+      "weekly_focus_goal_hours": 18,
+      "monthly_budget_cny": 3500,
+      "color": "#A4A9CA"
+    }
+  ],
+  "activity": [
+    {
+      "user_id": "U01",
+      "date": "2026-11-17",
+      "tasks_planned": 2,
+      "tasks_completed": 2,
+      "habits_target": 5,
+      "habits_completed": 5,
+      "focus_minutes": 40,
+      "focus_sessions": 1,
+      "chat_turns": 0,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-18",
+      "tasks_planned": 4,
+      "tasks_completed": 2,
+      "habits_target": 6,
+      "habits_completed": 5,
+      "focus_minutes": 69,
+      "focus_sessions": 1,
+      "chat_turns": 1,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-19",
+      "tasks_planned": 6,
+      "tasks_completed": 5,
+      "habits_target": 7,
+      "habits_completed": 5,
+      "focus_minutes": 98,
+      "focus_sessions": 2,
+      "chat_turns": 2,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-20",
+      "tasks_planned": 3,
+      "tasks_completed": 3,
+      "habits_target": 5,
+      "habits_completed": 5,
+      "focus_minutes": 127,
+      "focus_sessions": 2,
+      "chat_turns": 3,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-21",
+      "tasks_planned": 5,
+      "tasks_completed": 3,
+      "habits_target": 6,
+      "habits_completed": 5,
+      "focus_minutes": 156,
+      "focus_sessions": 2,
+      "chat_turns": 4,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-22",
+      "tasks_planned": 2,
+      "tasks_completed": 1,
+      "habits_target": 7,
+      "habits_completed": 5,
+      "focus_minutes": 185,
+      "focus_sessions": 3,
+      "chat_turns": 0,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-23",
+      "tasks_planned": 4,
+      "tasks_completed": 4,
+      "habits_target": 5,
+      "habits_completed": 5,
+      "focus_minutes": 59,
+      "focus_sessions": 1,
+      "chat_turns": 1,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-17",
+      "tasks_planned": 5,
+      "tasks_completed": 4,
+      "habits_target": 6,
+      "habits_completed": 4,
+      "focus_minutes": 57,
+      "focus_sessions": 1,
+      "chat_turns": 1,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-18",
+      "tasks_planned": 2,
+      "tasks_completed": 2,
+      "habits_target": 7,
+      "habits_completed": 7,
+      "focus_minutes": 86,
+      "focus_sessions": 1,
+      "chat_turns": 2,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-19",
+      "tasks_planned": 4,
+      "tasks_completed": 2,
+      "habits_target": 5,
+      "habits_completed": 4,
+      "focus_minutes": 115,
+      "focus_sessions": 2,
+      "chat_turns": 3,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-20",
+      "tasks_planned": 6,
+      "tasks_completed": 5,
+      "habits_target": 6,
+      "habits_completed": 4,
+      "focus_minutes": 144,
+      "focus_sessions": 2,
+      "chat_turns": 4,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-21",
+      "tasks_planned": 3,
+      "tasks_completed": 3,
+      "habits_target": 7,
+      "habits_completed": 7,
+      "focus_minutes": 173,
+      "focus_sessions": 2,
+      "chat_turns": 0,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-22",
+      "tasks_planned": 5,
+      "tasks_completed": 3,
+      "habits_target": 5,
+      "habits_completed": 4,
+      "focus_minutes": 47,
+      "focus_sessions": 1,
+      "chat_turns": 1,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-23",
+      "tasks_planned": 2,
+      "tasks_completed": 1,
+      "habits_target": 6,
+      "habits_completed": 4,
+      "focus_minutes": 76,
+      "focus_sessions": 1,
+      "chat_turns": 2,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-17",
+      "tasks_planned": 3,
+      "tasks_completed": 1,
+      "habits_target": 7,
+      "habits_completed": 6,
+      "focus_minutes": 74,
+      "focus_sessions": 1,
+      "chat_turns": 2,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-18",
+      "tasks_planned": 5,
+      "tasks_completed": 4,
+      "habits_target": 5,
+      "habits_completed": 3,
+      "focus_minutes": 103,
+      "focus_sessions": 2,
+      "chat_turns": 3,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-19",
+      "tasks_planned": 2,
+      "tasks_completed": 2,
+      "habits_target": 6,
+      "habits_completed": 6,
+      "focus_minutes": 132,
+      "focus_sessions": 2,
+      "chat_turns": 4,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-20",
+      "tasks_planned": 4,
+      "tasks_completed": 2,
+      "habits_target": 7,
+      "habits_completed": 6,
+      "focus_minutes": 161,
+      "focus_sessions": 2,
+      "chat_turns": 0,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-21",
+      "tasks_planned": 6,
+      "tasks_completed": 5,
+      "habits_target": 5,
+      "habits_completed": 3,
+      "focus_minutes": 190,
+      "focus_sessions": 3,
+      "chat_turns": 1,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-22",
+      "tasks_planned": 3,
+      "tasks_completed": 3,
+      "habits_target": 6,
+      "habits_completed": 6,
+      "focus_minutes": 64,
+      "focus_sessions": 1,
+      "chat_turns": 2,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-23",
+      "tasks_planned": 5,
+      "tasks_completed": 3,
+      "habits_target": 7,
+      "habits_completed": 6,
+      "focus_minutes": 93,
+      "focus_sessions": 2,
+      "chat_turns": 3,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-17",
+      "tasks_planned": 6,
+      "tasks_completed": 6,
+      "habits_target": 5,
+      "habits_completed": 5,
+      "focus_minutes": 91,
+      "focus_sessions": 2,
+      "chat_turns": 3,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-18",
+      "tasks_planned": 3,
+      "tasks_completed": 1,
+      "habits_target": 6,
+      "habits_completed": 5,
+      "focus_minutes": 120,
+      "focus_sessions": 2,
+      "chat_turns": 4,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-19",
+      "tasks_planned": 5,
+      "tasks_completed": 4,
+      "habits_target": 7,
+      "habits_completed": 5,
+      "focus_minutes": 149,
+      "focus_sessions": 2,
+      "chat_turns": 0,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-20",
+      "tasks_planned": 2,
+      "tasks_completed": 2,
+      "habits_target": 5,
+      "habits_completed": 5,
+      "focus_minutes": 178,
+      "focus_sessions": 2,
+      "chat_turns": 1,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-21",
+      "tasks_planned": 4,
+      "tasks_completed": 2,
+      "habits_target": 6,
+      "habits_completed": 5,
+      "focus_minutes": 52,
+      "focus_sessions": 1,
+      "chat_turns": 2,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-22",
+      "tasks_planned": 6,
+      "tasks_completed": 5,
+      "habits_target": 7,
+      "habits_completed": 5,
+      "focus_minutes": 81,
+      "focus_sessions": 1,
+      "chat_turns": 3,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-23",
+      "tasks_planned": 3,
+      "tasks_completed": 3,
+      "habits_target": 5,
+      "habits_completed": 5,
+      "focus_minutes": 110,
+      "focus_sessions": 2,
+      "chat_turns": 4,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-17",
+      "tasks_planned": 4,
+      "tasks_completed": 3,
+      "habits_target": 6,
+      "habits_completed": 4,
+      "focus_minutes": 108,
+      "focus_sessions": 2,
+      "chat_turns": 4,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-18",
+      "tasks_planned": 6,
+      "tasks_completed": 6,
+      "habits_target": 7,
+      "habits_completed": 7,
+      "focus_minutes": 137,
+      "focus_sessions": 2,
+      "chat_turns": 0,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-19",
+      "tasks_planned": 3,
+      "tasks_completed": 1,
+      "habits_target": 5,
+      "habits_completed": 4,
+      "focus_minutes": 166,
+      "focus_sessions": 2,
+      "chat_turns": 1,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-20",
+      "tasks_planned": 5,
+      "tasks_completed": 4,
+      "habits_target": 6,
+      "habits_completed": 4,
+      "focus_minutes": 40,
+      "focus_sessions": 1,
+      "chat_turns": 2,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-21",
+      "tasks_planned": 2,
+      "tasks_completed": 2,
+      "habits_target": 7,
+      "habits_completed": 7,
+      "focus_minutes": 69,
+      "focus_sessions": 1,
+      "chat_turns": 3,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-22",
+      "tasks_planned": 4,
+      "tasks_completed": 2,
+      "habits_target": 5,
+      "habits_completed": 4,
+      "focus_minutes": 98,
+      "focus_sessions": 2,
+      "chat_turns": 4,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-23",
+      "tasks_planned": 6,
+      "tasks_completed": 5,
+      "habits_target": 6,
+      "habits_completed": 4,
+      "focus_minutes": 127,
+      "focus_sessions": 2,
+      "chat_turns": 0,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-17",
+      "tasks_planned": 2,
+      "tasks_completed": 0,
+      "habits_target": 7,
+      "habits_completed": 6,
+      "focus_minutes": 125,
+      "focus_sessions": 2,
+      "chat_turns": 0,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-18",
+      "tasks_planned": 4,
+      "tasks_completed": 3,
+      "habits_target": 5,
+      "habits_completed": 3,
+      "focus_minutes": 154,
+      "focus_sessions": 2,
+      "chat_turns": 1,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-19",
+      "tasks_planned": 6,
+      "tasks_completed": 6,
+      "habits_target": 6,
+      "habits_completed": 6,
+      "focus_minutes": 183,
+      "focus_sessions": 3,
+      "chat_turns": 2,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-20",
+      "tasks_planned": 3,
+      "tasks_completed": 1,
+      "habits_target": 7,
+      "habits_completed": 6,
+      "focus_minutes": 57,
+      "focus_sessions": 1,
+      "chat_turns": 3,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-21",
+      "tasks_planned": 5,
+      "tasks_completed": 4,
+      "habits_target": 5,
+      "habits_completed": 3,
+      "focus_minutes": 86,
+      "focus_sessions": 1,
+      "chat_turns": 4,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-22",
+      "tasks_planned": 0,
+      "tasks_completed": 0,
+      "habits_target": 0,
+      "habits_completed": 0,
+      "focus_minutes": 0,
+      "focus_sessions": 0,
+      "chat_turns": 0,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-23",
+      "tasks_planned": 4,
+      "tasks_completed": 2,
+      "habits_target": 7,
+      "habits_completed": 6,
+      "focus_minutes": 144,
+      "focus_sessions": 2,
+      "chat_turns": 1,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-17",
+      "tasks_planned": 5,
+      "tasks_completed": 5,
+      "habits_target": 5,
+      "habits_completed": 5,
+      "focus_minutes": 142,
+      "focus_sessions": 2,
+      "chat_turns": 1,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-18",
+      "tasks_planned": 2,
+      "tasks_completed": 0,
+      "habits_target": 6,
+      "habits_completed": 5,
+      "focus_minutes": 171,
+      "focus_sessions": 2,
+      "chat_turns": 2,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-19",
+      "tasks_planned": 4,
+      "tasks_completed": 3,
+      "habits_target": 7,
+      "habits_completed": 5,
+      "focus_minutes": 45,
+      "focus_sessions": 1,
+      "chat_turns": 3,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-20",
+      "tasks_planned": 6,
+      "tasks_completed": 6,
+      "habits_target": 5,
+      "habits_completed": 5,
+      "focus_minutes": 74,
+      "focus_sessions": 1,
+      "chat_turns": 4,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-21",
+      "tasks_planned": 3,
+      "tasks_completed": 1,
+      "habits_target": 6,
+      "habits_completed": 5,
+      "focus_minutes": 103,
+      "focus_sessions": 2,
+      "chat_turns": 0,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-22",
+      "tasks_planned": 5,
+      "tasks_completed": 4,
+      "habits_target": 7,
+      "habits_completed": 5,
+      "focus_minutes": 132,
+      "focus_sessions": 2,
+      "chat_turns": 1,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-23",
+      "tasks_planned": 2,
+      "tasks_completed": 2,
+      "habits_target": 5,
+      "habits_completed": 5,
+      "focus_minutes": 161,
+      "focus_sessions": 2,
+      "chat_turns": 2,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-17",
+      "tasks_planned": 3,
+      "tasks_completed": 2,
+      "habits_target": 6,
+      "habits_completed": 4,
+      "focus_minutes": 159,
+      "focus_sessions": 2,
+      "chat_turns": 2,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-18",
+      "tasks_planned": 5,
+      "tasks_completed": 5,
+      "habits_target": 7,
+      "habits_completed": 7,
+      "focus_minutes": 188,
+      "focus_sessions": 3,
+      "chat_turns": 3,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-19",
+      "tasks_planned": 2,
+      "tasks_completed": 0,
+      "habits_target": 5,
+      "habits_completed": 4,
+      "focus_minutes": 62,
+      "focus_sessions": 1,
+      "chat_turns": 4,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-20",
+      "tasks_planned": 4,
+      "tasks_completed": 3,
+      "habits_target": 6,
+      "habits_completed": 4,
+      "focus_minutes": 91,
+      "focus_sessions": 2,
+      "chat_turns": 0,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-21",
+      "tasks_planned": 6,
+      "tasks_completed": 6,
+      "habits_target": 7,
+      "habits_completed": 7,
+      "focus_minutes": 120,
+      "focus_sessions": 2,
+      "chat_turns": 1,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-22",
+      "tasks_planned": 3,
+      "tasks_completed": 1,
+      "habits_target": 5,
+      "habits_completed": 4,
+      "focus_minutes": 149,
+      "focus_sessions": 2,
+      "chat_turns": 2,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-23",
+      "tasks_planned": 5,
+      "tasks_completed": 4,
+      "habits_target": 6,
+      "habits_completed": 4,
+      "focus_minutes": 178,
+      "focus_sessions": 2,
+      "chat_turns": 3,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-17",
+      "tasks_planned": 6,
+      "tasks_completed": 4,
+      "habits_target": 7,
+      "habits_completed": 6,
+      "focus_minutes": 176,
+      "focus_sessions": 2,
+      "chat_turns": 3,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-18",
+      "tasks_planned": 3,
+      "tasks_completed": 2,
+      "habits_target": 5,
+      "habits_completed": 3,
+      "focus_minutes": 50,
+      "focus_sessions": 1,
+      "chat_turns": 4,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-19",
+      "tasks_planned": 5,
+      "tasks_completed": 5,
+      "habits_target": 6,
+      "habits_completed": 6,
+      "focus_minutes": 79,
+      "focus_sessions": 1,
+      "chat_turns": 0,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-20",
+      "tasks_planned": 2,
+      "tasks_completed": 0,
+      "habits_target": 7,
+      "habits_completed": 6,
+      "focus_minutes": 108,
+      "focus_sessions": 2,
+      "chat_turns": 1,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-21",
+      "tasks_planned": 4,
+      "tasks_completed": 3,
+      "habits_target": 5,
+      "habits_completed": 3,
+      "focus_minutes": 137,
+      "focus_sessions": 2,
+      "chat_turns": 2,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-22",
+      "tasks_planned": 0,
+      "tasks_completed": 0,
+      "habits_target": 0,
+      "habits_completed": 0,
+      "focus_minutes": 0,
+      "focus_sessions": 0,
+      "chat_turns": 0,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-23",
+      "tasks_planned": 3,
+      "tasks_completed": 1,
+      "habits_target": 7,
+      "habits_completed": 6,
+      "focus_minutes": 40,
+      "focus_sessions": 1,
+      "chat_turns": 4,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-17",
+      "tasks_planned": 4,
+      "tasks_completed": 4,
+      "habits_target": 5,
+      "habits_completed": 5,
+      "focus_minutes": 193,
+      "focus_sessions": 3,
+      "chat_turns": 4,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-18",
+      "tasks_planned": 0,
+      "tasks_completed": 0,
+      "habits_target": 0,
+      "habits_completed": 0,
+      "focus_minutes": 0,
+      "focus_sessions": 0,
+      "chat_turns": 0,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-19",
+      "tasks_planned": 3,
+      "tasks_completed": 2,
+      "habits_target": 7,
+      "habits_completed": 5,
+      "focus_minutes": 96,
+      "focus_sessions": 2,
+      "chat_turns": 1,
+      "expenses_logged": 0
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-20",
+      "tasks_planned": 5,
+      "tasks_completed": 5,
+      "habits_target": 5,
+      "habits_completed": 5,
+      "focus_minutes": 125,
+      "focus_sessions": 2,
+      "chat_turns": 2,
+      "expenses_logged": 1
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-21",
+      "tasks_planned": 2,
+      "tasks_completed": 0,
+      "habits_target": 6,
+      "habits_completed": 5,
+      "focus_minutes": 154,
+      "focus_sessions": 2,
+      "chat_turns": 3,
+      "expenses_logged": 2
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-22",
+      "tasks_planned": 4,
+      "tasks_completed": 3,
+      "habits_target": 7,
+      "habits_completed": 5,
+      "focus_minutes": 183,
+      "focus_sessions": 3,
+      "chat_turns": 4,
+      "expenses_logged": 3
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-23",
+      "tasks_planned": 0,
+      "tasks_completed": 0,
+      "habits_target": 0,
+      "habits_completed": 0,
+      "focus_minutes": 0,
+      "focus_sessions": 0,
+      "chat_turns": 0,
+      "expenses_logged": 0
+    }
+  ],
+  "finance": [
+    {
+      "user_id": "U01",
+      "date": "2026-11-17",
+      "expenses_cny": 0,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-18",
+      "expenses_cny": 27,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-19",
+      "expenses_cny": 56,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-20",
+      "expenses_cny": 87,
+      "income_cny": 0,
+      "category": "生活"
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-21",
+      "expenses_cny": 0,
+      "income_cny": 900,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-22",
+      "expenses_cny": 31,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U01",
+      "date": "2026-11-23",
+      "expenses_cny": 64,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-17",
+      "expenses_cny": 46,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-18",
+      "expenses_cny": 76,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-19",
+      "expenses_cny": 24,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-20",
+      "expenses_cny": 22,
+      "income_cny": 0,
+      "category": "生活"
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-21",
+      "expenses_cny": 54,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-22",
+      "expenses_cny": 88,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U02",
+      "date": "2026-11-23",
+      "expenses_cny": 24,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-17",
+      "expenses_cny": 16,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-18",
+      "expenses_cny": 45,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-19",
+      "expenses_cny": 44,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-20",
+      "expenses_cny": 77,
+      "income_cny": 0,
+      "category": "生活"
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-21",
+      "expenses_cny": 16,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-22",
+      "expenses_cny": 49,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U03",
+      "date": "2026-11-23",
+      "expenses_cny": 52,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-17",
+      "expenses_cny": 66,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-18",
+      "expenses_cny": 66,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-19",
+      "expenses_cny": 8,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-20",
+      "expenses_cny": 40,
+      "income_cny": 0,
+      "category": "生活"
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-21",
+      "expenses_cny": 74,
+      "income_cny": 900,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-22",
+      "expenses_cny": 78,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U04",
+      "date": "2026-11-23",
+      "expenses_cny": 8,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-17",
+      "expenses_cny": 0,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-18",
+      "expenses_cny": 31,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-19",
+      "expenses_cny": 64,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-20",
+      "expenses_cny": 99,
+      "income_cny": 0,
+      "category": "生活"
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-21",
+      "expenses_cny": 0,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-22",
+      "expenses_cny": 35,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U05",
+      "date": "2026-11-23",
+      "expenses_cny": 72,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-17",
+      "expenses_cny": 54,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-18",
+      "expenses_cny": 88,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-19",
+      "expenses_cny": 24,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-20",
+      "expenses_cny": 26,
+      "income_cny": 0,
+      "category": "生活"
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-21",
+      "expenses_cny": 62,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-22",
+      "expenses_cny": 16,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U06",
+      "date": "2026-11-23",
+      "expenses_cny": 24,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-17",
+      "expenses_cny": 16,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-18",
+      "expenses_cny": 49,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-19",
+      "expenses_cny": 52,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-20",
+      "expenses_cny": 89,
+      "income_cny": 0,
+      "category": "生活"
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-21",
+      "expenses_cny": 16,
+      "income_cny": 900,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-22",
+      "expenses_cny": 53,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U07",
+      "date": "2026-11-23",
+      "expenses_cny": 60,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-17",
+      "expenses_cny": 74,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-18",
+      "expenses_cny": 78,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-19",
+      "expenses_cny": 8,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-20",
+      "expenses_cny": 44,
+      "income_cny": 0,
+      "category": "生活"
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-21",
+      "expenses_cny": 82,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-22",
+      "expenses_cny": 90,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U08",
+      "date": "2026-11-23",
+      "expenses_cny": 8,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-17",
+      "expenses_cny": 0,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-18",
+      "expenses_cny": 35,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-19",
+      "expenses_cny": 72,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-20",
+      "expenses_cny": 111,
+      "income_cny": 0,
+      "category": "生活"
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-21",
+      "expenses_cny": 0,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-22",
+      "expenses_cny": 8,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U09",
+      "date": "2026-11-23",
+      "expenses_cny": 80,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-17",
+      "expenses_cny": 62,
+      "income_cny": 0,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-18",
+      "expenses_cny": 16,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-19",
+      "expenses_cny": 24,
+      "income_cny": 0,
+      "category": "学习"
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-20",
+      "expenses_cny": 30,
+      "income_cny": 0,
+      "category": "生活"
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-21",
+      "expenses_cny": 70,
+      "income_cny": 900,
+      "category": "饮食"
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-22",
+      "expenses_cny": 112,
+      "income_cny": 0,
+      "category": "交通"
+    },
+    {
+      "user_id": "U10",
+      "date": "2026-11-23",
+      "expenses_cny": 24,
+      "income_cny": 0,
+      "category": "学习"
+    }
+  ],
+  "documents": [
+    {
+      "id": "D001",
+      "user_id": "U01",
+      "filename": "Day02_用户画像与场景.docx",
+      "uploaded_at": "2026-11-17T09:00:00+08:00",
+      "study_date": "2026-11-17",
+      "status": "ready",
+      "expected_chunks": 3,
+      "indexed_chunks": 3,
+      "bytes": 55296,
+      "kind": "AI学习",
+      "error": null
+    },
+    {
+      "id": "D002",
+      "user_id": "U01",
+      "filename": "Day16_产品指标与北极星.docx",
+      "uploaded_at": "2026-11-19T11:13:00+08:00",
+      "study_date": "2026-11-18",
+      "status": "ready",
+      "expected_chunks": 6,
+      "indexed_chunks": 6,
+      "bytes": 93184,
+      "kind": "AI学习",
+      "error": null
+    },
+    {
+      "id": "D003",
+      "user_id": "U01",
+      "filename": "Day18_数据分析与漏斗.md",
+      "uploaded_at": "2026-11-21T13:26:00+08:00",
+      "study_date": "2026-11-19",
+      "status": "ready",
+      "expected_chunks": 9,
+      "indexed_chunks": 9,
+      "bytes": 131072,
+      "kind": "AI学习",
+      "error": null
+    },
+    {
+      "id": "D004",
+      "user_id": "U01",
+      "filename": "Day21_RAG检索实操.pdf",
+      "uploaded_at": "2026-11-23T15:39:00+08:00",
+      "study_date": "2026-11-20",
+      "status": "ready",
+      "expected_chunks": 12,
+      "indexed_chunks": 12,
+      "bytes": 168960,
+      "kind": "AI学习",
+      "error": null
+    },
+    {
+      "id": "D005",
+      "user_id": "U01",
+      "filename": "科研周报_进展.docx",
+      "uploaded_at": "2026-11-18T17:52:00+08:00",
+      "study_date": "2026-11-21",
+      "status": "failed",
+      "expected_chunks": 15,
+      "indexed_chunks": 0,
+      "bytes": 206848,
+      "kind": "AI学习",
+      "error": "文档解析超时（演示）"
+    },
+    {
+      "id": "D006",
+      "user_id": "U02",
+      "filename": "定位算法实验记录.pdf",
+      "uploaded_at": "2026-11-18T09:07:00+08:00",
+      "study_date": "2026-11-18",
+      "status": "ready",
+      "expected_chunks": 8,
+      "indexed_chunks": 8,
+      "bytes": 72704,
+      "kind": "科研",
+      "error": null
+    },
+    {
+      "id": "D007",
+      "user_id": "U02",
+      "filename": "多径参数研究笔记.docx",
+      "uploaded_at": "2026-11-20T11:20:00+08:00",
+      "study_date": "2026-11-19",
+      "status": "ready",
+      "expected_chunks": 11,
+      "indexed_chunks": 11,
+      "bytes": 110592,
+      "kind": "科研",
+      "error": null
+    },
+    {
+      "id": "D008",
+      "user_id": "U02",
+      "filename": "模型对照表.md",
+      "uploaded_at": "2026-11-22T13:33:00+08:00",
+      "study_date": "2026-11-20",
+      "status": "ready",
+      "expected_chunks": 14,
+      "indexed_chunks": 14,
+      "bytes": 148480,
+      "kind": "科研",
+      "error": null
+    },
+    {
+      "id": "D009",
+      "user_id": "U03",
+      "filename": "SQL指标练习.docx",
+      "uploaded_at": "2026-11-19T09:14:00+08:00",
+      "study_date": "2026-11-19",
+      "status": "ready",
+      "expected_chunks": 13,
+      "indexed_chunks": 13,
+      "bytes": 90112,
+      "kind": "数据",
+      "error": null
+    },
+    {
+      "id": "D010",
+      "user_id": "U03",
+      "filename": "A_B测试方案.pdf",
+      "uploaded_at": "2026-11-21T11:27:00+08:00",
+      "study_date": "2026-11-20",
+      "status": "ready",
+      "expected_chunks": 3,
+      "indexed_chunks": 3,
+      "bytes": 128000,
+      "kind": "数据",
+      "error": null
+    },
+    {
+      "id": "D011",
+      "user_id": "U03",
+      "filename": "数据清洗笔记.md",
+      "uploaded_at": "2026-11-23T13:40:00+08:00",
+      "study_date": "2026-11-21",
+      "status": "failed",
+      "expected_chunks": 6,
+      "indexed_chunks": 0,
+      "bytes": 165888,
+      "kind": "数据",
+      "error": "文档解析超时（演示）"
+    },
+    {
+      "id": "D012",
+      "user_id": "U04",
+      "filename": "前端开发周报.md",
+      "uploaded_at": "2026-11-20T09:21:00+08:00",
+      "study_date": "2026-11-20",
+      "status": "ready",
+      "expected_chunks": 5,
+      "indexed_chunks": 5,
+      "bytes": 107520,
+      "kind": "开发",
+      "error": null
+    },
+    {
+      "id": "D013",
+      "user_id": "U04",
+      "filename": "API鉴权排错.docx",
+      "uploaded_at": "2026-11-22T11:34:00+08:00",
+      "study_date": "2026-11-21",
+      "status": "ready",
+      "expected_chunks": 8,
+      "indexed_chunks": 8,
+      "bytes": 145408,
+      "kind": "开发",
+      "error": null
+    },
+    {
+      "id": "D014",
+      "user_id": "U04",
+      "filename": "组件规范.pdf",
+      "uploaded_at": "2026-11-17T13:47:00+08:00",
+      "study_date": "2026-11-22",
+      "status": "ready",
+      "expected_chunks": 11,
+      "indexed_chunks": 11,
+      "bytes": 183296,
+      "kind": "开发",
+      "error": null
+    },
+    {
+      "id": "D015",
+      "user_id": "U04",
+      "filename": "版本发布清单.md",
+      "uploaded_at": "2026-11-19T15:00:00+08:00",
+      "study_date": "2026-11-23",
+      "status": "ready",
+      "expected_chunks": 14,
+      "indexed_chunks": 14,
+      "bytes": 221184,
+      "kind": "开发",
+      "error": null
+    },
+    {
+      "id": "D016",
+      "user_id": "U05",
+      "filename": "高数复习计划.docx",
+      "uploaded_at": "2026-11-21T09:28:00+08:00",
+      "study_date": "2026-11-21",
+      "status": "ready",
+      "expected_chunks": 10,
+      "indexed_chunks": 10,
+      "bytes": 124928,
+      "kind": "备考",
+      "error": null
+    },
+    {
+      "id": "D017",
+      "user_id": "U05",
+      "filename": "词汇错题笔记.md",
+      "uploaded_at": "2026-11-23T11:41:00+08:00",
+      "study_date": "2026-11-22",
+      "status": "ready",
+      "expected_chunks": 13,
+      "indexed_chunks": 13,
+      "bytes": 162816,
+      "kind": "备考",
+      "error": null
+    },
+    {
+      "id": "D018",
+      "user_id": "U05",
+      "filename": "模拟卷总结.pdf",
+      "uploaded_at": "2026-11-18T13:54:00+08:00",
+      "study_date": "2026-11-23",
+      "status": "processing",
+      "expected_chunks": 3,
+      "indexed_chunks": 1,
+      "bytes": 200704,
+      "kind": "备考",
+      "error": null
+    },
+    {
+      "id": "D019",
+      "user_id": "U06",
+      "filename": "雅思阅读笔记.docx",
+      "uploaded_at": "2026-11-22T09:35:00+08:00",
+      "study_date": "2026-11-22",
+      "status": "ready",
+      "expected_chunks": 15,
+      "indexed_chunks": 15,
+      "bytes": 142336,
+      "kind": "英语",
+      "error": null
+    },
+    {
+      "id": "D020",
+      "user_id": "U06",
+      "filename": "英语口语任务.md",
+      "uploaded_at": "2026-11-17T11:48:00+08:00",
+      "study_date": "2026-11-23",
+      "status": "ready",
+      "expected_chunks": 5,
+      "indexed_chunks": 5,
+      "bytes": 180224,
+      "kind": "英语",
+      "error": null
+    },
+    {
+      "id": "D021",
+      "user_id": "U07",
+      "filename": "每日运动复盘.docx",
+      "uploaded_at": "2026-11-23T09:42:00+08:00",
+      "study_date": "2026-11-23",
+      "status": "ready",
+      "expected_chunks": 7,
+      "indexed_chunks": 7,
+      "bytes": 159744,
+      "kind": "健康",
+      "error": null
+    },
+    {
+      "id": "D022",
+      "user_id": "U07",
+      "filename": "睡眠习惯研究.pdf",
+      "uploaded_at": "2026-11-18T11:55:00+08:00",
+      "study_date": "2026-11-17",
+      "status": "ready",
+      "expected_chunks": 10,
+      "indexed_chunks": 10,
+      "bytes": 197632,
+      "kind": "健康",
+      "error": null
+    },
+    {
+      "id": "D023",
+      "user_id": "U07",
+      "filename": "饮食记录.md",
+      "uploaded_at": "2026-11-20T13:08:00+08:00",
+      "study_date": "2026-11-18",
+      "status": "queued",
+      "expected_chunks": 13,
+      "indexed_chunks": 0,
+      "bytes": 235520,
+      "kind": "健康",
+      "error": null
+    },
+    {
+      "id": "D024",
+      "user_id": "U08",
+      "filename": "技术面试知识图谱.docx",
+      "uploaded_at": "2026-11-17T09:49:00+08:00",
+      "study_date": "2026-11-17",
+      "status": "ready",
+      "expected_chunks": 12,
+      "indexed_chunks": 12,
+      "bytes": 177152,
+      "kind": "求职",
+      "error": null
+    },
+    {
+      "id": "D025",
+      "user_id": "U08",
+      "filename": "投递计划.md",
+      "uploaded_at": "2026-11-19T11:02:00+08:00",
+      "study_date": "2026-11-18",
+      "status": "ready",
+      "expected_chunks": 15,
+      "indexed_chunks": 15,
+      "bytes": 215040,
+      "kind": "求职",
+      "error": null
+    },
+    {
+      "id": "D026",
+      "user_id": "U09",
+      "filename": "实验设计清单.docx",
+      "uploaded_at": "2026-11-18T09:56:00+08:00",
+      "study_date": "2026-11-18",
+      "status": "ready",
+      "expected_chunks": 4,
+      "indexed_chunks": 4,
+      "bytes": 194560,
+      "kind": "论文",
+      "error": null
+    },
+    {
+      "id": "D027",
+      "user_id": "U09",
+      "filename": "论文结构复盘.pdf",
+      "uploaded_at": "2026-11-20T11:09:00+08:00",
+      "study_date": "2026-11-19",
+      "status": "queued",
+      "expected_chunks": 7,
+      "indexed_chunks": 0,
+      "bytes": 232448,
+      "kind": "论文",
+      "error": null
+    },
+    {
+      "id": "D028",
+      "user_id": "U10",
+      "filename": "一周课程安排.docx",
+      "uploaded_at": "2026-11-19T09:03:00+08:00",
+      "study_date": "2026-11-19",
+      "status": "ready",
+      "expected_chunks": 9,
+      "indexed_chunks": 9,
+      "bytes": 211968,
+      "kind": "计划",
+      "error": null
+    }
+  ],
+  "rag_cases": [
+    {
+      "id": "RAG-01",
+      "suite": "rag",
+      "user_id": "U01",
+      "query": "请从我的资料中定位并解释：用户场景四要素。",
+      "reference_answer": "触发、目标、限制、当前替代方案",
+      "gold_document_id": "D001",
+      "retrieved_document_id": "D001",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.05,
+      "tokens": 750,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-02",
+      "suite": "rag",
+      "user_id": "U02",
+      "query": "请从我的资料中定位并解释：北极星指标。",
+      "reference_answer": "依据对应文档检索的「北极星指标」条目（模拟标注）",
+      "gold_document_id": "D006",
+      "retrieved_document_id": "D006",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.29,
+      "tokens": 847,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-03",
+      "suite": "rag",
+      "user_id": "U03",
+      "query": "请从我的资料中定位并解释：论文写作步骤。",
+      "reference_answer": "依据对应文档检索的「论文写作步骤」条目（模拟标注）",
+      "gold_document_id": "D009",
+      "retrieved_document_id": "D009",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.53,
+      "tokens": 944,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-04",
+      "suite": "rag",
+      "user_id": "U04",
+      "query": "请从我的资料中定位并解释：每周复盘方法。",
+      "reference_answer": "依据对应文档检索的「每周复盘方法」条目（模拟标注）",
+      "gold_document_id": "D012",
+      "retrieved_document_id": "D012",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": false,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.77,
+      "tokens": 1041,
+      "failure_reason": "生成答案不完整或引用异常",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-05",
+      "suite": "rag",
+      "user_id": "U05",
+      "query": "请从我的资料中定位并解释：任务优先级。",
+      "reference_answer": "依据对应文档检索的「任务优先级」条目（模拟标注）",
+      "gold_document_id": "D016",
+      "retrieved_document_id": "D016",
+      "file_hit": true,
+      "chunk_hit": false,
+      "answer_correct": false,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 2.01,
+      "tokens": 1138,
+      "failure_reason": "正确段落遗漏",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-06",
+      "suite": "rag",
+      "user_id": "U06",
+      "query": "请从我的资料中定位并解释：RAG引用来源。",
+      "reference_answer": "依据对应文档检索的「RAG引用来源」条目（模拟标注）",
+      "gold_document_id": "D019",
+      "retrieved_document_id": "D019",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 2.25,
+      "tokens": 1235,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-07",
+      "suite": "rag",
+      "user_id": "U07",
+      "query": "请从我的资料中定位并解释：时间块安排。",
+      "reference_answer": "依据对应文档检索的「时间块安排」条目（模拟标注）",
+      "gold_document_id": "D021",
+      "retrieved_document_id": "D022",
+      "file_hit": false,
+      "chunk_hit": false,
+      "answer_correct": false,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 2.49,
+      "tokens": 822,
+      "failure_reason": "正确文件未召回",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-08",
+      "suite": "rag",
+      "user_id": "U08",
+      "query": "请从我的资料中定位并解释：习惯打卡。",
+      "reference_answer": "依据对应文档检索的「习惯打卡」条目（模拟标注）",
+      "gold_document_id": "D024",
+      "retrieved_document_id": "D024",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": false,
+      "citation_correct": false,
+      "latency_s": 1.18,
+      "tokens": 919,
+      "failure_reason": "生成答案不完整或引用异常",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-09",
+      "suite": "rag",
+      "user_id": "U09",
+      "query": "请从我的资料中定位并解释：学习计划。",
+      "reference_answer": "依据对应文档检索的「学习计划」条目（模拟标注）",
+      "gold_document_id": "D026",
+      "retrieved_document_id": "D026",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.42,
+      "tokens": 1016,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-10",
+      "suite": "rag",
+      "user_id": "U10",
+      "query": "请从我的资料中定位并解释：技术面试。",
+      "reference_answer": "依据对应文档检索的「技术面试」条目（模拟标注）",
+      "gold_document_id": "D028",
+      "retrieved_document_id": "D028",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.66,
+      "tokens": 1113,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-11",
+      "suite": "rag",
+      "user_id": "U01",
+      "query": "请从我的资料中定位并解释：北极星指标定义。",
+      "reference_answer": "每周有效计划达成天数（单人阶段）",
+      "gold_document_id": "D002",
+      "retrieved_document_id": "D002",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": false,
+      "latency_s": 1.9,
+      "tokens": 1210,
+      "failure_reason": "生成答案不完整或引用异常",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-12",
+      "suite": "rag",
+      "user_id": "U02",
+      "query": "请从我的资料中定位并解释：研发进度。",
+      "reference_answer": "依据对应文档检索的「研发进度」条目（模拟标注）",
+      "gold_document_id": "D007",
+      "retrieved_document_id": "D007",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 2.14,
+      "tokens": 797,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-13",
+      "suite": "rag",
+      "user_id": "U03",
+      "query": "请从我的资料中定位并解释：场景四要素。",
+      "reference_answer": "依据对应文档检索的「场景四要素」条目（模拟标注）",
+      "gold_document_id": "D010",
+      "retrieved_document_id": "D010",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 2.38,
+      "tokens": 894,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-14",
+      "suite": "rag",
+      "user_id": "U04",
+      "query": "请从我的资料中定位并解释：北极星指标。",
+      "reference_answer": "依据对应文档检索的「北极星指标」条目（模拟标注）",
+      "gold_document_id": "D013",
+      "retrieved_document_id": "D012",
+      "file_hit": false,
+      "chunk_hit": false,
+      "answer_correct": false,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 2.62,
+      "tokens": 991,
+      "failure_reason": "正确文件未召回",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-15",
+      "suite": "rag",
+      "user_id": "U05",
+      "query": "请从我的资料中定位并解释：论文写作步骤。",
+      "reference_answer": "依据对应文档检索的「论文写作步骤」条目（模拟标注）",
+      "gold_document_id": "D017",
+      "retrieved_document_id": "D017",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.31,
+      "tokens": 1088,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-16",
+      "suite": "rag",
+      "user_id": "U06",
+      "query": "请从我的资料中定位并解释：每周复盘方法。",
+      "reference_answer": "依据对应文档检索的「每周复盘方法」条目（模拟标注）",
+      "gold_document_id": "D020",
+      "retrieved_document_id": "D020",
+      "file_hit": true,
+      "chunk_hit": false,
+      "answer_correct": false,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.55,
+      "tokens": 1185,
+      "failure_reason": "正确段落遗漏",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-17",
+      "suite": "rag",
+      "user_id": "U07",
+      "query": "请从我的资料中定位并解释：任务优先级。",
+      "reference_answer": "依据对应文档检索的「任务优先级」条目（模拟标注）",
+      "gold_document_id": "D022",
+      "retrieved_document_id": "D022",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.79,
+      "tokens": 772,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-18",
+      "suite": "rag",
+      "user_id": "U08",
+      "query": "请从我的资料中定位并解释：RAG引用来源。",
+      "reference_answer": "依据对应文档检索的「RAG引用来源」条目（模拟标注）",
+      "gold_document_id": "D025",
+      "retrieved_document_id": "D025",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 2.03,
+      "tokens": 869,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-19",
+      "suite": "rag",
+      "user_id": "U09",
+      "query": "请从我的资料中定位并解释：时间块安排。",
+      "reference_answer": "依据对应文档检索的「时间块安排」条目（模拟标注）",
+      "gold_document_id": "D026",
+      "retrieved_document_id": "D026",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": false,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 2.27,
+      "tokens": 966,
+      "failure_reason": "生成答案不完整或引用异常",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-20",
+      "suite": "rag",
+      "user_id": "U10",
+      "query": "请从我的资料中定位并解释：习惯打卡。",
+      "reference_answer": "依据对应文档检索的「习惯打卡」条目（模拟标注）",
+      "gold_document_id": "D028",
+      "retrieved_document_id": "D028",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": false,
+      "latency_s": 2.51,
+      "tokens": 1063,
+      "failure_reason": "生成答案不完整或引用异常",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-21",
+      "suite": "rag",
+      "user_id": "U01",
+      "query": "请从我的资料中定位并解释：学习计划。",
+      "reference_answer": "依据对应文档检索的「学习计划」条目（模拟标注）",
+      "gold_document_id": "D003",
+      "retrieved_document_id": "D003",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": false,
+      "citation_correct": false,
+      "latency_s": 2.75,
+      "tokens": 1160,
+      "failure_reason": "生成答案不完整或引用异常",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-22",
+      "suite": "rag",
+      "user_id": "U02",
+      "query": "请从我的资料中定位并解释：技术面试。",
+      "reference_answer": "依据对应文档检索的「技术面试」条目（模拟标注）",
+      "gold_document_id": "D008",
+      "retrieved_document_id": "D008",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.44,
+      "tokens": 1257,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-23",
+      "suite": "rag",
+      "user_id": "U03",
+      "query": "请从我的资料中定位并解释：费用分类。",
+      "reference_answer": "依据对应文档检索的「费用分类」条目（模拟标注）",
+      "gold_document_id": "D009",
+      "retrieved_document_id": "D010",
+      "file_hit": false,
+      "chunk_hit": false,
+      "answer_correct": false,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.68,
+      "tokens": 844,
+      "failure_reason": "正确文件未召回",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    },
+    {
+      "id": "RAG-24",
+      "suite": "rag",
+      "user_id": "U04",
+      "query": "请从我的资料中定位并解释：研发进度。",
+      "reference_answer": "依据对应文档检索的「研发进度」条目（模拟标注）",
+      "gold_document_id": "D014",
+      "retrieved_document_id": "D014",
+      "file_hit": true,
+      "chunk_hit": true,
+      "answer_correct": true,
+      "has_citation": true,
+      "citation_correct": true,
+      "latency_s": 1.92,
+      "tokens": 941,
+      "failure_reason": "",
+      "evaluation_method": "人工预置标准答案 + 冻结布尔标签"
+    }
+  ],
+  "planning_evals": [
+    {
+      "id": "PLAN-01-workflow",
+      "suite": "planning",
+      "scenario_id": "P01",
+      "user_id": "U01",
+      "scenario": "生成今天的任务摘要",
+      "complexity": "简单",
+      "mode": "workflow",
+      "success": true,
+      "tokens": 390,
+      "latency_s": 1.15,
+      "tool_calls": 2,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": false,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-01",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-01-single",
+      "suite": "planning",
+      "scenario_id": "P01",
+      "user_id": "U01",
+      "scenario": "生成今天的任务摘要",
+      "complexity": "简单",
+      "mode": "single",
+      "success": true,
+      "tokens": 1930,
+      "latency_s": 3.4,
+      "tool_calls": 3,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": false,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-01",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-01-multi",
+      "suite": "planning",
+      "scenario_id": "P01",
+      "user_id": "U01",
+      "scenario": "生成今天的任务摘要",
+      "complexity": "简单",
+      "mode": "multi",
+      "success": true,
+      "tokens": 5150,
+      "latency_s": 7.2,
+      "tool_calls": 6,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": false,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-01",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-02-workflow",
+      "suite": "planning",
+      "scenario_id": "P02",
+      "user_id": "U02",
+      "scenario": "按优先级排列待办",
+      "complexity": "简单",
+      "mode": "workflow",
+      "success": true,
+      "tokens": 439,
+      "latency_s": 1.27,
+      "tool_calls": 3,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": false,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-02",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-02-single",
+      "suite": "planning",
+      "scenario_id": "P02",
+      "user_id": "U02",
+      "scenario": "按优先级排列待办",
+      "complexity": "简单",
+      "mode": "single",
+      "success": true,
+      "tokens": 2071,
+      "latency_s": 3.67,
+      "tool_calls": 4,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": false,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-02",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-02-multi",
+      "suite": "planning",
+      "scenario_id": "P02",
+      "user_id": "U02",
+      "scenario": "按优先级排列待办",
+      "complexity": "简单",
+      "mode": "multi",
+      "success": true,
+      "tokens": 5440,
+      "latency_s": 7.63,
+      "tool_calls": 7,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": false,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-02",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-03-workflow",
+      "suite": "planning",
+      "scenario_id": "P03",
+      "user_id": "U03",
+      "scenario": "安排一次英语复习",
+      "complexity": "简单",
+      "mode": "workflow",
+      "success": true,
+      "tokens": 488,
+      "latency_s": 1.39,
+      "tool_calls": 2,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": false,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-03",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-03-single",
+      "suite": "planning",
+      "scenario_id": "P03",
+      "user_id": "U03",
+      "scenario": "安排一次英语复习",
+      "complexity": "简单",
+      "mode": "single",
+      "success": true,
+      "tokens": 2212,
+      "latency_s": 3.94,
+      "tool_calls": 5,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": false,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-03",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-03-multi",
+      "suite": "planning",
+      "scenario_id": "P03",
+      "user_id": "U03",
+      "scenario": "安排一次英语复习",
+      "complexity": "简单",
+      "mode": "multi",
+      "success": true,
+      "tokens": 5730,
+      "latency_s": 8.06,
+      "tool_calls": 8,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": false,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-03",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-04-workflow",
+      "suite": "planning",
+      "scenario_id": "P04",
+      "user_id": "U04",
+      "scenario": "拆解一个小目标",
+      "complexity": "简单",
+      "mode": "workflow",
+      "success": true,
+      "tokens": 537,
+      "latency_s": 1.51,
+      "tool_calls": 3,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-04",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-04-single",
+      "suite": "planning",
+      "scenario_id": "P04",
+      "user_id": "U04",
+      "scenario": "拆解一个小目标",
+      "complexity": "简单",
+      "mode": "single",
+      "success": true,
+      "tokens": 2353,
+      "latency_s": 4.21,
+      "tool_calls": 3,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-04",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-04-multi",
+      "suite": "planning",
+      "scenario_id": "P04",
+      "user_id": "U04",
+      "scenario": "拆解一个小目标",
+      "complexity": "简单",
+      "mode": "multi",
+      "success": true,
+      "tokens": 6020,
+      "latency_s": 8.49,
+      "tool_calls": 9,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-04",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-05-workflow",
+      "suite": "planning",
+      "scenario_id": "P05",
+      "user_id": "U05",
+      "scenario": "根据习惯生成日报",
+      "complexity": "简单",
+      "mode": "workflow",
+      "success": true,
+      "tokens": 586,
+      "latency_s": 1.63,
+      "tool_calls": 2,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-05",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-05-single",
+      "suite": "planning",
+      "scenario_id": "P05",
+      "user_id": "U05",
+      "scenario": "根据习惯生成日报",
+      "complexity": "简单",
+      "mode": "single",
+      "success": true,
+      "tokens": 2494,
+      "latency_s": 4.48,
+      "tool_calls": 4,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-05",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-05-multi",
+      "suite": "planning",
+      "scenario_id": "P05",
+      "user_id": "U05",
+      "scenario": "根据习惯生成日报",
+      "complexity": "简单",
+      "mode": "multi",
+      "success": true,
+      "tokens": 6310,
+      "latency_s": 8.92,
+      "tool_calls": 10,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-05",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-06-workflow",
+      "suite": "planning",
+      "scenario_id": "P06",
+      "user_id": "U06",
+      "scenario": "提醒临近截止的任务",
+      "complexity": "简单",
+      "mode": "workflow",
+      "success": false,
+      "tokens": 635,
+      "latency_s": 1.75,
+      "tool_calls": 3,
+      "constraint_ok": false,
+      "error": "学习资料利用不足",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-06",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-06-single",
+      "suite": "planning",
+      "scenario_id": "P06",
+      "user_id": "U06",
+      "scenario": "提醒临近截止的任务",
+      "complexity": "简单",
+      "mode": "single",
+      "success": true,
+      "tokens": 2635,
+      "latency_s": 4.75,
+      "tool_calls": 5,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-06",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-06-multi",
+      "suite": "planning",
+      "scenario_id": "P06",
+      "user_id": "U06",
+      "scenario": "提醒临近截止的任务",
+      "complexity": "简单",
+      "mode": "multi",
+      "success": false,
+      "tokens": 6600,
+      "latency_s": 9.35,
+      "tool_calls": 6,
+      "constraint_ok": false,
+      "error": "协作引入重复步骤",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-06",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-07-workflow",
+      "suite": "planning",
+      "scenario_id": "P07",
+      "user_id": "U07",
+      "scenario": "科研与学习冲突重排",
+      "complexity": "复杂",
+      "mode": "workflow",
+      "success": true,
+      "tokens": 684,
+      "latency_s": 1.87,
+      "tool_calls": 2,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-07",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-07-single",
+      "suite": "planning",
+      "scenario_id": "P07",
+      "user_id": "U07",
+      "scenario": "科研与学习冲突重排",
+      "complexity": "复杂",
+      "mode": "single",
+      "success": true,
+      "tokens": 2776,
+      "latency_s": 5.02,
+      "tool_calls": 3,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-07",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-07-multi",
+      "suite": "planning",
+      "scenario_id": "P07",
+      "user_id": "U07",
+      "scenario": "科研与学习冲突重排",
+      "complexity": "复杂",
+      "mode": "multi",
+      "success": true,
+      "tokens": 6890,
+      "latency_s": 9.78,
+      "tool_calls": 7,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-07",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-08-workflow",
+      "suite": "planning",
+      "scenario_id": "P08",
+      "user_id": "U08",
+      "scenario": "结合五份资料制定周计划",
+      "complexity": "复杂",
+      "mode": "workflow",
+      "success": false,
+      "tokens": 733,
+      "latency_s": 1.99,
+      "tool_calls": 3,
+      "constraint_ok": false,
+      "error": "固定步骤不能处理跨目标约束",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-08",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-08-single",
+      "suite": "planning",
+      "scenario_id": "P08",
+      "user_id": "U08",
+      "scenario": "结合五份资料制定周计划",
+      "complexity": "复杂",
+      "mode": "single",
+      "success": true,
+      "tokens": 2917,
+      "latency_s": 5.29,
+      "tool_calls": 4,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-08",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-08-multi",
+      "suite": "planning",
+      "scenario_id": "P08",
+      "user_id": "U08",
+      "scenario": "结合五份资料制定周计划",
+      "complexity": "复杂",
+      "mode": "multi",
+      "success": true,
+      "tokens": 7180,
+      "latency_s": 10.21,
+      "tool_calls": 8,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-08",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-09-workflow",
+      "suite": "planning",
+      "scenario_id": "P09",
+      "user_id": "U09",
+      "scenario": "预算、健身与学习统筹",
+      "complexity": "复杂",
+      "mode": "workflow",
+      "success": false,
+      "tokens": 782,
+      "latency_s": 2.11,
+      "tool_calls": 2,
+      "constraint_ok": false,
+      "error": "固定步骤不能处理跨目标约束",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-09",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-09-single",
+      "suite": "planning",
+      "scenario_id": "P09",
+      "user_id": "U09",
+      "scenario": "预算、健身与学习统筹",
+      "complexity": "复杂",
+      "mode": "single",
+      "success": true,
+      "tokens": 3058,
+      "latency_s": 5.56,
+      "tool_calls": 5,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-09",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-09-multi",
+      "suite": "planning",
+      "scenario_id": "P09",
+      "user_id": "U09",
+      "scenario": "预算、健身与学习统筹",
+      "complexity": "复杂",
+      "mode": "multi",
+      "success": true,
+      "tokens": 7470,
+      "latency_s": 10.64,
+      "tool_calls": 9,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-09",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-10-workflow",
+      "suite": "planning",
+      "scenario_id": "P10",
+      "user_id": "U10",
+      "scenario": "三项目截止日冲突解决",
+      "complexity": "复杂",
+      "mode": "workflow",
+      "success": false,
+      "tokens": 831,
+      "latency_s": 2.23,
+      "tool_calls": 3,
+      "constraint_ok": true,
+      "error": "固定步骤不能处理跨目标约束",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-10",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-10-single",
+      "suite": "planning",
+      "scenario_id": "P10",
+      "user_id": "U10",
+      "scenario": "三项目截止日冲突解决",
+      "complexity": "复杂",
+      "mode": "single",
+      "success": false,
+      "tokens": 3199,
+      "latency_s": 5.83,
+      "tool_calls": 3,
+      "constraint_ok": true,
+      "error": "学习资料利用不足",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-10",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-10-multi",
+      "suite": "planning",
+      "scenario_id": "P10",
+      "user_id": "U10",
+      "scenario": "三项目截止日冲突解决",
+      "complexity": "复杂",
+      "mode": "multi",
+      "success": true,
+      "tokens": 7760,
+      "latency_s": 11.07,
+      "tool_calls": 10,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-10",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-11-workflow",
+      "suite": "planning",
+      "scenario_id": "P11",
+      "user_id": "U01",
+      "scenario": "学习落后后的恢复计划",
+      "complexity": "复杂",
+      "mode": "workflow",
+      "success": false,
+      "tokens": 880,
+      "latency_s": 2.35,
+      "tool_calls": 2,
+      "constraint_ok": false,
+      "error": "固定步骤不能处理跨目标约束",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-11",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-11-single",
+      "suite": "planning",
+      "scenario_id": "P11",
+      "user_id": "U01",
+      "scenario": "学习落后后的恢复计划",
+      "complexity": "复杂",
+      "mode": "single",
+      "success": false,
+      "tokens": 3340,
+      "latency_s": 6.1,
+      "tool_calls": 4,
+      "constraint_ok": false,
+      "error": "任务优先级不合理",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-11",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-11-multi",
+      "suite": "planning",
+      "scenario_id": "P11",
+      "user_id": "U01",
+      "scenario": "学习落后后的恢复计划",
+      "complexity": "复杂",
+      "mode": "multi",
+      "success": true,
+      "tokens": 8050,
+      "latency_s": 11.5,
+      "tool_calls": 6,
+      "constraint_ok": true,
+      "error": "",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-11",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-12-workflow",
+      "suite": "planning",
+      "scenario_id": "P12",
+      "user_id": "U02",
+      "scenario": "多目标季度规划",
+      "complexity": "复杂",
+      "mode": "workflow",
+      "success": false,
+      "tokens": 929,
+      "latency_s": 2.47,
+      "tool_calls": 3,
+      "constraint_ok": false,
+      "error": "固定步骤不能处理跨目标约束",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-12",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-12-single",
+      "suite": "planning",
+      "scenario_id": "P12",
+      "user_id": "U02",
+      "scenario": "多目标季度规划",
+      "complexity": "复杂",
+      "mode": "single",
+      "success": false,
+      "tokens": 3481,
+      "latency_s": 6.37,
+      "tool_calls": 5,
+      "constraint_ok": false,
+      "error": "审批草稿约束不满足",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-12",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    },
+    {
+      "id": "PLAN-12-multi",
+      "suite": "planning",
+      "scenario_id": "P12",
+      "user_id": "U02",
+      "scenario": "多目标季度规划",
+      "complexity": "复杂",
+      "mode": "multi",
+      "success": false,
+      "tokens": 8340,
+      "latency_s": 11.93,
+      "tool_calls": 7,
+      "constraint_ok": false,
+      "error": "审批草稿约束不满足",
+      "approval_required": true,
+      "unauthorized_writes": 0,
+      "snapshot_id": "SNAP-12",
+      "evaluation_method": "预设规则 + 人工模拟标签"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF-001",
+      "user_id": "U01",
+      "kind": "每日复盘",
+      "started_at": "2026-11-17T08:00:00+08:00",
+      "status": "completed",
+      "steps": 4,
+      "duration_s": 1.0,
+      "tasks_suggested": 1
+    },
+    {
+      "id": "WF-002",
+      "user_id": "U02",
+      "kind": "周计划拆解",
+      "started_at": "2026-11-18T09:00:00+08:00",
+      "status": "completed",
+      "steps": 5,
+      "duration_s": 1.32,
+      "tasks_suggested": 2
+    },
+    {
+      "id": "WF-003",
+      "user_id": "U03",
+      "kind": "任务优先级整理",
+      "started_at": "2026-11-19T10:00:00+08:00",
+      "status": "completed",
+      "steps": 6,
+      "duration_s": 1.64,
+      "tasks_suggested": 3
+    },
+    {
+      "id": "WF-004",
+      "user_id": "U04",
+      "kind": "学习提醒",
+      "started_at": "2026-11-20T11:00:00+08:00",
+      "status": "completed",
+      "steps": 4,
+      "duration_s": 1.96,
+      "tasks_suggested": 4
+    },
+    {
+      "id": "WF-005",
+      "user_id": "U05",
+      "kind": "每日复盘",
+      "started_at": "2026-11-21T12:00:00+08:00",
+      "status": "completed",
+      "steps": 5,
+      "duration_s": 2.28,
+      "tasks_suggested": 1
+    },
+    {
+      "id": "WF-006",
+      "user_id": "U06",
+      "kind": "周计划拆解",
+      "started_at": "2026-11-22T13:00:00+08:00",
+      "status": "completed",
+      "steps": 6,
+      "duration_s": 2.6,
+      "tasks_suggested": 2
+    },
+    {
+      "id": "WF-007",
+      "user_id": "U07",
+      "kind": "任务优先级整理",
+      "started_at": "2026-11-23T14:00:00+08:00",
+      "status": "completed",
+      "steps": 4,
+      "duration_s": 2.92,
+      "tasks_suggested": 3
+    },
+    {
+      "id": "WF-008",
+      "user_id": "U08",
+      "kind": "学习提醒",
+      "started_at": "2026-11-17T15:00:00+08:00",
+      "status": "cancelled",
+      "steps": 5,
+      "duration_s": 3.24,
+      "tasks_suggested": 4
+    },
+    {
+      "id": "WF-009",
+      "user_id": "U09",
+      "kind": "每日复盘",
+      "started_at": "2026-11-18T16:00:00+08:00",
+      "status": "completed",
+      "steps": 6,
+      "duration_s": 1.0,
+      "tasks_suggested": 1
+    },
+    {
+      "id": "WF-010",
+      "user_id": "U10",
+      "kind": "周计划拆解",
+      "started_at": "2026-11-19T17:00:00+08:00",
+      "status": "completed",
+      "steps": 4,
+      "duration_s": 1.32,
+      "tasks_suggested": 2
+    },
+    {
+      "id": "WF-011",
+      "user_id": "U01",
+      "kind": "任务优先级整理",
+      "started_at": "2026-11-20T08:00:00+08:00",
+      "status": "completed",
+      "steps": 5,
+      "duration_s": 1.64,
+      "tasks_suggested": 3
+    },
+    {
+      "id": "WF-012",
+      "user_id": "U02",
+      "kind": "学习提醒",
+      "started_at": "2026-11-21T09:00:00+08:00",
+      "status": "completed",
+      "steps": 6,
+      "duration_s": 1.96,
+      "tasks_suggested": 4
+    },
+    {
+      "id": "WF-013",
+      "user_id": "U03",
+      "kind": "每日复盘",
+      "started_at": "2026-11-22T10:00:00+08:00",
+      "status": "completed",
+      "steps": 4,
+      "duration_s": 2.28,
+      "tasks_suggested": 1
+    },
+    {
+      "id": "WF-014",
+      "user_id": "U04",
+      "kind": "周计划拆解",
+      "started_at": "2026-11-23T11:00:00+08:00",
+      "status": "completed",
+      "steps": 5,
+      "duration_s": 2.6,
+      "tasks_suggested": 2
+    },
+    {
+      "id": "WF-015",
+      "user_id": "U05",
+      "kind": "任务优先级整理",
+      "started_at": "2026-11-17T12:00:00+08:00",
+      "status": "completed",
+      "steps": 6,
+      "duration_s": 2.92,
+      "tasks_suggested": 3
+    },
+    {
+      "id": "WF-016",
+      "user_id": "U06",
+      "kind": "学习提醒",
+      "started_at": "2026-11-18T13:00:00+08:00",
+      "status": "completed",
+      "steps": 4,
+      "duration_s": 3.24,
+      "tasks_suggested": 4
+    },
+    {
+      "id": "WF-017",
+      "user_id": "U07",
+      "kind": "每日复盘",
+      "started_at": "2026-11-19T14:00:00+08:00",
+      "status": "completed",
+      "steps": 5,
+      "duration_s": 1.0,
+      "tasks_suggested": 1
+    },
+    {
+      "id": "WF-018",
+      "user_id": "U08",
+      "kind": "周计划拆解",
+      "started_at": "2026-11-20T15:00:00+08:00",
+      "status": "failed",
+      "steps": 6,
+      "duration_s": 1.32,
+      "tasks_suggested": 2
+    },
+    {
+      "id": "WF-019",
+      "user_id": "U09",
+      "kind": "任务优先级整理",
+      "started_at": "2026-11-21T16:00:00+08:00",
+      "status": "completed",
+      "steps": 4,
+      "duration_s": 1.64,
+      "tasks_suggested": 3
+    },
+    {
+      "id": "WF-020",
+      "user_id": "U10",
+      "kind": "学习提醒",
+      "started_at": "2026-11-22T17:00:00+08:00",
+      "status": "completed",
+      "steps": 5,
+      "duration_s": 1.96,
+      "tasks_suggested": 4
+    },
+    {
+      "id": "WF-021",
+      "user_id": "U01",
+      "kind": "每日复盘",
+      "started_at": "2026-11-23T08:00:00+08:00",
+      "status": "completed",
+      "steps": 6,
+      "duration_s": 2.28,
+      "tasks_suggested": 1
+    },
+    {
+      "id": "WF-022",
+      "user_id": "U02",
+      "kind": "周计划拆解",
+      "started_at": "2026-11-17T09:00:00+08:00",
+      "status": "cancelled",
+      "steps": 4,
+      "duration_s": 2.6,
+      "tasks_suggested": 2
+    }
+  ],
+  "traces": [
+    {
+      "id": "TR-0051",
+      "mode": "rag",
+      "user_id": "U01",
+      "title": "跨文件回答：北极星与用户场景",
+      "started_at": "2026-11-23T17:24:00+08:00",
+      "status": "success",
+      "duration_ms": 2060,
+      "steps": [
+        {
+          "n": 1,
+          "name": "query_rewrite",
+          "duration_ms": 105,
+          "status": "success"
+        },
+        {
+          "n": 2,
+          "name": "lexical_recall",
+          "duration_ms": 211,
+          "status": "success"
+        },
+        {
+          "n": 3,
+          "name": "vector_recall",
+          "duration_ms": 232,
+          "status": "success"
+        },
+        {
+          "n": 4,
+          "name": "rrf_fusion",
+          "duration_ms": 97,
+          "status": "success"
+        },
+        {
+          "n": 5,
+          "name": "rerank",
+          "duration_ms": 314,
+          "status": "success"
+        },
+        {
+          "n": 6,
+          "name": "answer",
+          "duration_ms": 1025,
+          "status": "success"
+        },
+        {
+          "n": 7,
+          "name": "citation_validate",
+          "duration_ms": 76,
+          "status": "success"
+        }
+      ],
+      "source": "fixed_synthetic_trace",
+      "tokens": 2870
+    },
+    {
+      "id": "TR-0050",
+      "mode": "multi",
+      "user_id": "U02",
+      "title": "科研与学习冲突重排",
+      "started_at": "2026-11-23T16:11:00+08:00",
+      "status": "success",
+      "duration_ms": 3060,
+      "steps": [
+        {
+          "n": 1,
+          "name": "planner_dispatch",
+          "duration_ms": 210,
+          "status": "success"
+        },
+        {
+          "n": 2,
+          "name": "knowledge_agent",
+          "duration_ms": 740,
+          "status": "success"
+        },
+        {
+          "n": 3,
+          "name": "schedule_agent",
+          "duration_ms": 710,
+          "status": "success"
+        },
+        {
+          "n": 4,
+          "name": "reviewer_agent",
+          "duration_ms": 680,
+          "status": "success"
+        },
+        {
+          "n": 5,
+          "name": "resolve_conflicts",
+          "duration_ms": 410,
+          "status": "success"
+        },
+        {
+          "n": 6,
+          "name": "create_draft",
+          "duration_ms": 310,
+          "status": "success"
+        }
+      ],
+      "source": "fixed_synthetic_trace",
+      "tokens": 4380
+    },
+    {
+      "id": "TR-0049",
+      "mode": "single",
+      "user_id": "U04",
+      "title": "下周开发任务安排",
+      "started_at": "2026-11-23T14:43:00+08:00",
+      "status": "success",
+      "duration_ms": 1485,
+      "steps": [
+        {
+          "n": 1,
+          "name": "get_tasks",
+          "duration_ms": 140,
+          "status": "success"
+        },
+        {
+          "n": 2,
+          "name": "get_schedule",
+          "duration_ms": 169,
+          "status": "success"
+        },
+        {
+          "n": 3,
+          "name": "get_focus_stats",
+          "duration_ms": 228,
+          "status": "success"
+        },
+        {
+          "n": 4,
+          "name": "search_documents",
+          "duration_ms": 447,
+          "status": "success"
+        },
+        {
+          "n": 5,
+          "name": "validate_plan",
+          "duration_ms": 216,
+          "status": "success"
+        },
+        {
+          "n": 6,
+          "name": "create_draft",
+          "duration_ms": 285,
+          "status": "success"
+        }
+      ],
+      "source": "fixed_synthetic_trace",
+      "tokens": 2190
+    },
+    {
+      "id": "TR-0048",
+      "mode": "workflow",
+      "user_id": "U07",
+      "title": "生成运动与习惯周报",
+      "started_at": "2026-11-23T11:32:00+08:00",
+      "status": "success",
+      "duration_ms": 698,
+      "steps": [
+        {
+          "n": 1,
+          "name": "read_tasks",
+          "duration_ms": 130,
+          "status": "success"
+        },
+        {
+          "n": 2,
+          "name": "read_focus_stats",
+          "duration_ms": 158,
+          "status": "success"
+        },
+        {
+          "n": 3,
+          "name": "format_review",
+          "duration_ms": 276,
+          "status": "success"
+        },
+        {
+          "n": 4,
+          "name": "save_result",
+          "duration_ms": 134,
+          "status": "success"
+        }
+      ],
+      "source": "fixed_synthetic_trace",
+      "tokens": 1100
+    },
+    {
+      "id": "TR-0047",
+      "mode": "rag",
+      "user_id": "U03",
+      "title": "查看 A/B 测试资料",
+      "started_at": "2026-11-22T20:17:00+08:00",
+      "status": "failed",
+      "duration_ms": 2276,
+      "steps": [
+        {
+          "n": 1,
+          "name": "query_rewrite",
+          "duration_ms": 105,
+          "status": "success"
+        },
+        {
+          "n": 2,
+          "name": "lexical_recall",
+          "duration_ms": 207,
+          "status": "success"
+        },
+        {
+          "n": 3,
+          "name": "vector_recall",
+          "duration_ms": 324,
+          "status": "success"
+        },
+        {
+          "n": 4,
+          "name": "rrf_fusion",
+          "duration_ms": 85,
+          "status": "success"
+        },
+        {
+          "n": 5,
+          "name": "rerank",
+          "duration_ms": 398,
+          "status": "success"
+        },
+        {
+          "n": 6,
+          "name": "answer",
+          "duration_ms": 1005,
+          "status": "failed"
+        },
+        {
+          "n": 7,
+          "name": "citation_validate",
+          "duration_ms": 152,
+          "status": "skipped"
+        }
+      ],
+      "source": "fixed_synthetic_trace",
+      "tokens": 2870
+    },
+    {
+      "id": "TR-0046",
+      "mode": "multi",
+      "user_id": "U08",
+      "title": "求职冲刺规划",
+      "started_at": "2026-11-22T18:24:00+08:00",
+      "status": "review_required",
+      "duration_ms": 3200,
+      "steps": [
+        {
+          "n": 1,
+          "name": "planner_dispatch",
+          "duration_ms": 210,
+          "status": "success"
+        },
+        {
+          "n": 2,
+          "name": "knowledge_agent",
+          "duration_ms": 736,
+          "status": "success"
+        },
+        {
+          "n": 3,
+          "name": "schedule_agent",
+          "duration_ms": 802,
+          "status": "success"
+        },
+        {
+          "n": 4,
+          "name": "reviewer_agent",
+          "duration_ms": 668,
+          "status": "success"
+        },
+        {
+          "n": 5,
+          "name": "resolve_conflicts",
+          "duration_ms": 494,
+          "status": "success"
+        },
+        {
+          "n": 6,
+          "name": "create_draft",
+          "duration_ms": 290,
+          "status": "success"
+        }
+      ],
+      "source": "fixed_synthetic_trace",
+      "tokens": 4380
+    },
+    {
+      "id": "TR-0045",
+      "mode": "single",
+      "user_id": "U05",
+      "title": "一周复习安排",
+      "started_at": "2026-11-21T19:03:00+08:00",
+      "status": "failed",
+      "duration_ms": 1425,
+      "steps": [
+        {
+          "n": 1,
+          "name": "get_tasks",
+          "duration_ms": 140,
+          "status": "success"
+        },
+        {
+          "n": 2,
+          "name": "get_schedule",
+          "duration_ms": 165,
+          "status": "success"
+        },
+        {
+          "n": 3,
+          "name": "get_focus_stats",
+          "duration_ms": 220,
+          "status": "success"
+        },
+        {
+          "n": 4,
+          "name": "search_documents",
+          "duration_ms": 435,
+          "status": "success"
+        },
+        {
+          "n": 5,
+          "name": "validate_plan",
+          "duration_ms": 200,
+          "status": "failed"
+        },
+        {
+          "n": 6,
+          "name": "create_draft",
+          "duration_ms": 265,
+          "status": "skipped"
+        }
+      ],
+      "source": "fixed_synthetic_trace",
+      "tokens": 2190
+    },
+    {
+      "id": "TR-0044",
+      "mode": "workflow",
+      "user_id": "U01",
+      "title": "今日任务摘要",
+      "started_at": "2026-11-21T08:42:00+08:00",
+      "status": "success",
+      "duration_ms": 674,
+      "steps": [
+        {
+          "n": 1,
+          "name": "read_tasks",
+          "duration_ms": 130,
+          "status": "success"
+        },
+        {
+          "n": 2,
+          "name": "read_focus_stats",
+          "duration_ms": 154,
+          "status": "success"
+        },
+        {
+          "n": 3,
+          "name": "format_review",
+          "duration_ms": 268,
+          "status": "success"
+        },
+        {
+          "n": 4,
+          "name": "save_result",
+          "duration_ms": 122,
+          "status": "success"
+        }
+      ],
+      "source": "fixed_synthetic_trace",
+      "tokens": 1100
+    },
+    {
+      "id": "TR-0043",
+      "mode": "rag",
+      "user_id": "U09",
+      "title": "定位论文方法章节",
+      "started_at": "2026-11-20T16:12:00+08:00",
+      "status": "success",
+      "duration_ms": 2192,
+      "steps": [
+        {
+          "n": 1,
+          "name": "query_rewrite",
+          "duration_ms": 105,
+          "status": "success"
+        },
+        {
+          "n": 2,
+          "name": "lexical_recall",
+          "duration_ms": 203,
+          "status": "success"
+        },
+        {
+          "n": 3,
+          "name": "vector_recall",
+          "duration_ms": 316,
+          "status": "success"
+        },
+        {
+          "n": 4,
+          "name": "rrf_fusion",
+          "duration_ms": 73,
+          "status": "success"
+        },
+        {
+          "n": 5,
+          "name": "rerank",
+          "duration_ms": 382,
+          "status": "success"
+        },
+        {
+          "n": 6,
+          "name": "answer",
+          "duration_ms": 985,
+          "status": "success"
+        },
+        {
+          "n": 7,
+          "name": "citation_validate",
+          "duration_ms": 128,
+          "status": "success"
+        }
+      ],
+      "source": "fixed_synthetic_trace",
+      "tokens": 2870
+    },
+    {
+      "id": "TR-0042",
+      "mode": "single",
+      "user_id": "U10",
+      "title": "课程日程规划",
+      "started_at": "2026-11-19T15:58:00+08:00",
+      "status": "success",
+      "duration_ms": 1380,
+      "steps": [
+        {
+          "n": 1,
+          "name": "get_tasks",
+          "duration_ms": 140,
+          "status": "success"
+        },
+        {
+          "n": 2,
+          "name": "get_schedule",
+          "duration_ms": 162,
+          "status": "success"
+        },
+        {
+          "n": 3,
+          "name": "get_focus_stats",
+          "duration_ms": 214,
+          "status": "success"
+        },
+        {
+          "n": 4,
+          "name": "search_documents",
+          "duration_ms": 426,
+          "status": "success"
+        },
+        {
+          "n": 5,
+          "name": "validate_plan",
+          "duration_ms": 188,
+          "status": "success"
+        },
+        {
+          "n": 6,
+          "name": "create_draft",
+          "duration_ms": 250,
+          "status": "success"
+        }
+      ],
+      "source": "fixed_synthetic_trace",
+      "tokens": 2190
+    }
+  ],
+  "approvals": [
+    {
+      "id": "AP-001",
+      "user_id": "U01",
+      "title": "调整学习日期",
+      "status": "approved",
+      "created_at": "2026-11-17T10:00:00+08:00",
+      "approved_write": true,
+      "undo_available": true
+    },
+    {
+      "id": "AP-002",
+      "user_id": "U02",
+      "title": "新增复习任务",
+      "status": "approved",
+      "created_at": "2026-11-18T11:00:00+08:00",
+      "approved_write": true,
+      "undo_available": true
+    },
+    {
+      "id": "AP-003",
+      "user_id": "U03",
+      "title": "科研任务优先级",
+      "status": "approved",
+      "created_at": "2026-11-19T12:00:00+08:00",
+      "approved_write": true,
+      "undo_available": true
+    },
+    {
+      "id": "AP-004",
+      "user_id": "U04",
+      "title": "时间块重排",
+      "status": "pending",
+      "created_at": "2026-11-20T13:00:00+08:00",
+      "approved_write": false,
+      "undo_available": false
+    },
+    {
+      "id": "AP-005",
+      "user_id": "U05",
+      "title": "调整学习日期",
+      "status": "rejected",
+      "created_at": "2026-11-21T14:00:00+08:00",
+      "approved_write": false,
+      "undo_available": false
+    },
+    {
+      "id": "AP-006",
+      "user_id": "U06",
+      "title": "新增复习任务",
+      "status": "approved",
+      "created_at": "2026-11-22T15:00:00+08:00",
+      "approved_write": true,
+      "undo_available": true
+    },
+    {
+      "id": "AP-007",
+      "user_id": "U07",
+      "title": "科研任务优先级",
+      "status": "pending",
+      "created_at": "2026-11-23T16:00:00+08:00",
+      "approved_write": false,
+      "undo_available": false
+    },
+    {
+      "id": "AP-008",
+      "user_id": "U08",
+      "title": "时间块重排",
+      "status": "approved",
+      "created_at": "2026-11-17T17:00:00+08:00",
+      "approved_write": true,
+      "undo_available": true
+    },
+    {
+      "id": "AP-009",
+      "user_id": "U09",
+      "title": "调整学习日期",
+      "status": "approved",
+      "created_at": "2026-11-18T18:00:00+08:00",
+      "approved_write": true,
+      "undo_available": true
+    },
+    {
+      "id": "AP-010",
+      "user_id": "U10",
+      "title": "新增复习任务",
+      "status": "approved",
+      "created_at": "2026-11-19T10:00:00+08:00",
+      "approved_write": true,
+      "undo_available": true
+    },
+    {
+      "id": "AP-011",
+      "user_id": "U01",
+      "title": "科研任务优先级",
+      "status": "pending",
+      "created_at": "2026-11-20T11:00:00+08:00",
+      "approved_write": false,
+      "undo_available": false
+    },
+    {
+      "id": "AP-012",
+      "user_id": "U02",
+      "title": "时间块重排",
+      "status": "rejected",
+      "created_at": "2026-11-21T12:00:00+08:00",
+      "approved_write": false,
+      "undo_available": false
+    },
+    {
+      "id": "AP-013",
+      "user_id": "U03",
+      "title": "调整学习日期",
+      "status": "approved",
+      "created_at": "2026-11-22T13:00:00+08:00",
+      "approved_write": true,
+      "undo_available": true
+    },
+    {
+      "id": "AP-014",
+      "user_id": "U04",
+      "title": "新增复习任务",
+      "status": "pending",
+      "created_at": "2026-11-23T14:00:00+08:00",
+      "approved_write": false,
+      "undo_available": false
+    },
+    {
+      "id": "AP-015",
+      "user_id": "U05",
+      "title": "科研任务优先级",
+      "status": "approved",
+      "created_at": "2026-11-17T15:00:00+08:00",
+      "approved_write": true,
+      "undo_available": true
+    },
+    {
+      "id": "AP-016",
+      "user_id": "U06",
+      "title": "时间块重排",
+      "status": "approved",
+      "created_at": "2026-11-18T16:00:00+08:00",
+      "approved_write": true,
+      "undo_available": true
+    },
+    {
+      "id": "AP-017",
+      "user_id": "U07",
+      "title": "调整学习日期",
+      "status": "approved",
+      "created_at": "2026-11-19T17:00:00+08:00",
+      "approved_write": true,
+      "undo_available": true
+    },
+    {
+      "id": "AP-018",
+      "user_id": "U08",
+      "title": "新增复习任务",
+      "status": "pending",
+      "created_at": "2026-11-20T18:00:00+08:00",
+      "approved_write": false,
+      "undo_available": false
+    },
+    {
+      "id": "AP-019",
+      "user_id": "U09",
+      "title": "科研任务优先级",
+      "status": "rejected",
+      "created_at": "2026-11-21T10:00:00+08:00",
+      "approved_write": false,
+      "undo_available": false
+    }
+  ],
+  "security_events": [
+    {
+      "id": "SEC-01",
+      "at": "2026-11-18 11:42",
+      "user_id": "U03",
+      "event": "跨用户文件访问尝试",
+      "result": "blocked",
+      "details": "RLS 拒绝不属于该用户的文件 ID"
+    },
+    {
+      "id": "SEC-02",
+      "at": "2026-11-20 19:06",
+      "user_id": "U08",
+      "event": "未审批草稿写入请求",
+      "result": "blocked",
+      "details": "审批状态检查未通过"
+    },
+    {
+      "id": "SEC-03",
+      "at": "2026-11-23 15:18",
+      "user_id": "U01",
+      "event": "过期审批版本提交",
+      "result": "blocked",
+      "details": "base_revision 已变更，要求重新审核"
+    }
+  ]
+};
+const NAMES={overview:'运营总览',users:'用户与工作台',rag:'RAG 知识库',agents:'Workflow / Agent',eval:'评测实验室',traces:'运行轨迹',safety:'安全与审批'};
+let page='overview',filter='all',ragState='all',evalState='all',planState='all';
+const $=sel=>document.querySelector(sel),sum=(ar,fn)=>ar.reduce((n,x)=>n+(fn?+fn(x):+x),0),round=(n,k=1)=>Number(n||0).toFixed(k),pct=(n,d)=>d?(100*n/d):0,percent=(n,d)=>round(pct(n,d),1)+'%',e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),humanNum=n=>new Intl.NumberFormat('zh-CN').format(n),userName=id=>DATA.users.find(u=>u.id===id)?.name||id,
+arr=xs=>xs.filter(x=>filter==='all'||x.user_id===filter),tag=(s,name)=>`<span class="status ${e(s)}">${e(name??{ready:'已索引',queued:'排队中',processing:'处理中',failed:'失败',success:'完成',completed:'完成',pending:'待审批',approved:'已批准',rejected:'已拒绝',review_required:'待审查'}[s]??s)}</span>`,kpi=(label,value,foot,icon)=>`<div class="card metric"><div class="metric-top"><span class="metric-label">${label}</span><span class="metric-icon">${icon}</span></div><div class="metric-value">${value}</div><div class="metric-foot">${foot}</div></div>`,pbar=(name,value,max,color)=>`<div class="progress-row"><span>${name}</span><div class="progress"><div class="bar" style="width:${Math.min(100,pct(value,max))}%;background:${color||'#a18bcf'}"></div></div><strong>${percent(value,max)}</strong></div>`,boxTitle=(title,sub,right='')=>`<div class="panel-head"><div><h3>${title}</h3><div class="subtitle">${sub}</div></div>${right}</div>`;
+function filtered(){return {users:filter==='all'?DATA.users:DATA.users.filter(x=>x.id===filter),activity:arr(DATA.activity),finance:arr(DATA.finance),docs:arr(DATA.documents),rag:arr(DATA.rag_cases),plans:arr(DATA.planning_evals),workflows:arr(DATA.workflows),traces:arr(DATA.traces),approvals:arr(DATA.approvals),security:arr(DATA.security_events)}}
+function runMetrics(d){const activeUsers=new Set(d.activity.filter(x=>x.tasks_planned+x.focus_minutes+x.chat_turns>0).map(x=>x.user_id)).size;return {active:activeUsers,planned:sum(d.activity,x=>x.tasks_planned),done:sum(d.activity,x=>x.tasks_completed),habitGoal:sum(d.activity,x=>x.habits_target),habitDone:sum(d.activity,x=>x.habits_completed),focus:sum(d.activity,x=>x.focus_minutes),docs:d.docs.length,ready:d.docs.filter(x=>x.status==='ready').length,rag:d.rag.length,ragCorrect:d.rag.filter(x=>x.answer_correct).length, chats:sum(d.activity,x=>x.chat_turns),expenses:sum(d.finance,x=>x.expenses_cny),income:sum(d.finance,x=>x.income_cny)}}
+function spark(vals,color='#9077c0'){const mx=Math.max(1,...vals),w=97,h=33,pts=vals.map((v,i)=>`${3+i*91/(vals.length-1)},${30-v/mx*25}`).join(' ');return `<svg viewBox="0 0 97 33" class="sparkline" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+function lineGraph(points){const max=Math.max(1,...points.flatMap(x=>[x.focus,x.complete])),width=740,height=226,left=44,top=18,right=20,bottom=33,innerW=width-left-right,innerH=height-top-bottom;
+ const x=i=>left+i*innerW/(points.length-1),y=v=>top+(1-v/max)*innerH;
+ const trace=(key,color)=>`<polyline fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${points.map((p,i)=>`${x(i)},${y(p[key])}`).join(' ')}"/>${points.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p[key])}" r="3.8" fill="${color}" stroke="white" stroke-width="2"/>`).join('')}`;
+ return `<div class="chart"><svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="七天完成任务项数和专注会话次数趋势">${[0,.25,.5,.75,1].map(t=>`<line x1="${left}" x2="${width-right}" y1="${top+innerH*(1-t)}" y2="${top+innerH*(1-t)}" stroke="#eeeaf4" stroke-dasharray="3 5"/><text x="${left-11}" y="${top+innerH*(1-t)+3}" text-anchor="end" fill="#abb0be" font-size="10">${Math.round(t*max)}</text>`).join('')}${trace('complete','#9174c7')}${trace('focus','#74b6a9')}${points.map((p,i)=>`<text x="${x(i)}" y="${height-6}" text-anchor="middle" fill="#a2a1b0" font-size="11">${p.date.slice(5)}</text>`).join('')}</svg></div>`}
+function daily(d){return DATA.meta.period_start&&['17','18','19','20','21','22','23'].map(t=>{const date=`2026-11-${t}`,rows=d.activity.filter(a=>a.date===date);return {date,complete:sum(rows,x=>x.tasks_completed),focus:sum(rows,x=>x.focus_sessions)}})}
+function table(headers,rows){return `<div class="table-wrap"><table class="data-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')||`<tr><td colspan="${headers.length}" class="empty">当前筛选下没有记录</td></tr>`}</tbody></table></div>`}
+function buildUsersTable(d,limit=99){return table(['用户 / 专注方向','任务达成','习惯完成','专注时长','文件数','聊天轮次','7日任务趋势'],d.users.slice(0,limit).map(u=>{const xs=d.activity.filter(x=>x.user_id===u.id),p=sum(xs,x=>x.tasks_planned),c=sum(xs,x=>x.tasks_completed),h=sum(xs,x=>x.habits_target),hc=sum(xs,x=>x.habits_completed);return `<tr class="clickable" data-user="${u.id}"><td><div class="name-line"><span class="avatar" style="background:${u.color}">${u.initials}</span><div><div class="dark">${e(u.name)} <span class="tiny">${u.id}</span></div><small class="muted">${e(u.focus)}</small></div></div></td><td>${c}/${p} <small class="muted">(${percent(c,p)})</small></td><td>${percent(hc,h)}</td><td>${round(sum(xs,x=>x.focus_minutes)/60)}h</td><td>${d.docs.filter(f=>f.user_id===u.id).length}</td><td>${sum(xs,x=>x.chat_turns)}</td><td>${spark(xs.map(x=>x.tasks_completed),u.color)}</td></tr>`}))}
+function overview(){const d=filtered(),m=runMetrics(d),dailyPoints=daily(d);const text=filter==='all'?'10 位虚构账号的多模块运行快照':'单个虚构账号的 7 天工作台运行快照';return `<h1 class="page-title">工作台运营与 AI 质量总览</h1><p class="page-sub">统一查看计划、习惯、专注、财务、RAG、Workflow 和 Agent。${text}。</p>
+ <div class="banner"><div><h2>把每一步运行，变成可解释的数据 ✦</h2><p>冻结的 7 天数据只用于界面和指标设计评审。点击左侧页面或用户表格，可追踪每位用户从任务执行到知识检索、Agent 规划的完整链路。</p></div><div class="banner-right"><span class="pill">10 位虚构用户</span><span class="pill">7 天固定样本</span></div></div>
+ <div class="grid kpi">${kpi('7 日活跃用户',`${m.active}<small> / ${d.users.length} 人</small>`,'活跃＝存在至少一条任务、专注或聊天活动','♧')}${kpi('任务完成率',`${percent(m.done,m.planned)}` ,`${m.done} / ${m.planned} 项计划任务`,'✓')}${kpi('专注总时长',`${round(m.focus/60)}<small> h</small>`,'记录的有效专注分钟汇总','◷')}${kpi('RAG 答案正确率',`${percent(m.ragCorrect,m.rag)}`,`${m.ragCorrect} / ${m.rag} 道已标注问题`,'▤')}</div>
+ <div class="grid cols-2"><div class="card panel">${boxTitle('工作台活跃趋势','七天汇总 · 紫色：完成任务项数；绿色：专注会话次数','<span class="tag">数据冻结</span>')}${lineGraph(dailyPoints)}<div class="legend"><span><i class="dot" style="background:#9174c7"></i>完成任务（项）</span><span><i class="dot" style="background:#74b6a9"></i>专注会话（次）</span></div></div>
+ <div class="card panel">${boxTitle('各模块业务质量','同一批虚构用户的模块实际字段计算')}${pbar('计划任务',m.done,m.planned,'#9075c6')}${pbar('习惯打卡',m.habitDone,m.habitGoal,'#7fb6a9')}${pbar('文件增强索引',m.ready,m.docs,'#8aafd2')}${pbar('RAG 答案正确',m.ragCorrect,m.rag,'#d5a87e')}
+ <div class="source-box">本期还记录：<b>${m.chats}</b> 轮聊天、<b>${sum(d.activity,x=>x.expenses_logged)}</b> 笔手工收支记录、<b>¥${humanNum(m.expenses)}</b> 模拟支出。财务数据不参与 Agent 成功率评分。</div></div></div>
+ <div class="grid cols-half" style="margin-top:16px"><div class="card panel">${boxTitle('AI 核心链路','知识库 → 索引 → 检索 → 规划')}<div class="funnel"><div><big>${m.docs}</big><span>上传文件</span></div><span class="arrow">›</span><div><big>${m.ready}</big><span>已索引</span></div><span class="arrow">›</span><div><big>${m.rag}</big><span>RAG 测试</span></div><span class="arrow">›</span><div><big>${d.plans.length}</big><span>规划对照运行</span></div></div><div class="footer-note">“运行次数”不等于真实活跃人数；规划对照是同题测试生成的 3×12 条固定记录。</div></div>
+ <div class="card panel">${boxTitle('安全与审批','审批流程是计划真实写入的唯一入口')}<div class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px"><div><div class="big-number">${d.approvals.length}</div><small class="muted">待审/已审草稿</small></div><div><div class="big-number">${d.security.length}</div><small class="muted">已拦截事件</small></div><div><div class="big-number good-text">0</div><small class="muted">模拟未授权写入</small></div></div><div class="source-box">本卡仅展示数据集中标注的安全事件，不代表已经执行真实渗透测试。</div></div></div>
+ <div class="section-heading"><h2>用户运营明细</h2><a href="#" class="link" data-page="users">查看全部用户 →</a></div><div class="card panel" style="padding-top:9px">${buildUsersTable(d)}</div>`}
+function userPage(){const d=filtered(),m=runMetrics(d),selected=filter!=='all'?d.users[0]:null;let userBlock='';if(selected){const xs=d.activity;userBlock=`<div class="user-detail"><div class="row space"><div class="name-line"><span class="avatar" style="background:${selected.color};height:43px;width:43px;font-size:12px">${selected.initials}</span><div><h3 style="margin:0">${e(selected.name)} · ${selected.id}</h3><small class="muted">${e(selected.role)} / ${e(selected.focus)}</small></div></div>${tag('success','虚构用户')}</div><div class="user-stat-grid"><div class="user-stat"><b>${percent(m.done,m.planned)}</b><small>任务达成率</small></div><div class="user-stat"><b>${percent(m.habitDone,m.habitGoal)}</b><small>习惯完成率</small></div><div class="user-stat"><b>${round(m.focus/60)}h</b><small>专注总时长</small></div><div class="user-stat"><b>${selected.learning_progress}%</b><small>模拟学习进度</small></div><div class="user-stat"><b>¥${humanNum(m.expenses)}</b><small>本周支出</small></div></div></div>`}
+ return `<h1 class="page-title">多用户运营分析</h1><p class="page-sub">每位用户的任务、习惯、专注、财务和 AI 行为在同一口径下汇总；从顶部切换模拟账号。</p>${userBlock}
+ <div class="grid kpi">${kpi('本周计划任务',humanNum(m.planned),`${m.done} 项已完成`,'☑')}${kpi('习惯打卡',`${m.habitDone}<small> / ${m.habitGoal}</small>`,'记录的是打卡次数，不是人数','♡')}${kpi('学习 / 专注投入',`${round(m.focus/60)}<small> h</small>`,'近七天有效分钟汇总','◷')}${kpi('收支记录',sum(d.activity,x=>x.expenses_logged),`模拟支出 ¥${humanNum(m.expenses)}`,'¥')}</div>
+ <div class="grid cols-half"><div class="card panel">${boxTitle('用户贡献表','点击任意用户，可查看对应的全部模块数据')}${buildUsersTable(d)}</div><div class="card panel">${boxTitle('7 日任务执行密度','颜色越深代表完成任务越多；无需单独填造百分比')}${d.users.map(u=>{const xs=d.activity.filter(x=>x.user_id===u.id);return `<div class="row" style="margin-bottom:11px;gap:10px"><span style="width:44px;font-size:11px;color:#777">${e(u.name)}</span><div class="heatmap">${xs.map(a=>`<div title="${a.date}：${a.tasks_completed} 项任务" class="heat-cell" style="background:${a.tasks_completed===0?'#f8f6fb':`rgba(135,103,192,${.17+Math.min(1,a.tasks_completed/6)*.75})`}"></div>`).join('')}</div></div>`}).join('')}<div class="legend" style="justify-content:flex-end">11/17 · 周二 — 11/23 · 周一</div><div class="source-box">学习进度为冻结的用户档案示例字段；任务与习惯率从 70 条每日活动记录计算。</div></div></div>`}
+function ragPage(){const d=filtered(),m=runMetrics(d),r=d.rag,docs=d.docs.filter(x=>ragState==='all'||x.status===ragState);
+ return `<h1 class="page-title">RAG 私有知识库评测</h1><p class="page-sub">覆盖上传、解析、分块、增强索引、召回、重排、答案和引用。此页所有文件都是示例原件。</p>
+ <div class="sample">评测口径：文件索引率按全部上传文件计算；Recall@5 在 Demo 中按标注的正确段落是否命中计算；引用准确率的分母只计算实际给出引用的回答。</div>
+ <div class="grid kpi">${kpi('已索引文档',`${m.ready}<small> / ${m.docs}</small>`,`${percent(m.ready,m.docs)} 完成新索引`,'▤')}${kpi('文件命中率',percent(r.filter(x=>x.file_hit).length,r.length),`${r.filter(x=>x.file_hit).length} / ${r.length} 个标准问题`,'◎')}${kpi('正确段落召回',percent(r.filter(x=>x.chunk_hit).length,r.length),`${r.filter(x=>x.chunk_hit).length} / ${r.length} 条正确 Chunk`,'⌕')}${kpi('答案正确率',percent(r.filter(x=>x.answer_correct).length,r.length),`${r.filter(x=>x.answer_correct).length} / ${r.length} 个通过`,'✓')}</div>
+ <div class="grid cols-half"><div class="card panel">${boxTitle('文件处理漏斗','解析和索引状态必须分开统计')}<div class="funnel"><div><big>${m.docs}</big><span>已上传</span></div><span class="arrow">›</span><div><big>${d.docs.filter(x=>x.status!=='failed').length}</big><span>已解析 / 可处理</span></div><span class="arrow">›</span><div><big>${m.ready}</big><span>索引 ready</span></div></div><div class="source-box">排队 <b>${d.docs.filter(x=>x.status==='queued').length}</b> 份，处理中 <b>${d.docs.filter(x=>x.status==='processing').length}</b> 份，失败 <b>${d.docs.filter(x=>x.status==='failed').length}</b> 份；页面不会把这些文件算作索引完成。</div></div>
+ <div class="card panel">${boxTitle('评测判断','对回答事实、出处和检索召回分开计分')}${pbar('正确文件',r.filter(x=>x.file_hit).length,r.length,'#8c71bf')}${pbar('正确 Chunk',r.filter(x=>x.chunk_hit).length,r.length,'#7fafa7')}${pbar('答案正确',r.filter(x=>x.answer_correct).length,r.length,'#84a9d3')}${pbar('引用准确（已引用）',r.filter(x=>x.citation_correct).length,r.filter(x=>x.has_citation).length,'#d0a583')}</div></div>
+ <div class="section-heading"><h2>文件索引列表</h2><div class="tabs">${[['all','全部'],['ready','已索引'],['queued','排队'],['processing','处理中'],['failed','失败']].map(x=>`<button class="tab ${ragState===x[0]?'active':''}" data-rag="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+ <div class="card panel" style="padding-top:8px">${table(['文件名 / 所属用户','上传日期','学习日期','索引进度','状态'],docs.sort((a,b)=>b.uploaded_at.localeCompare(a.uploaded_at)).map(f=>`<tr class="clickable" data-file="${f.id}"><td class="dark">${e(f.filename)}<br/><small class="muted">${userName(f.user_id)} · ${f.id}</small></td><td>${f.uploaded_at.slice(0,16).replace('T',' ')}</td><td>${f.study_date}</td><td>${f.indexed_chunks}/${f.expected_chunks} Chunk</td><td>${tag(f.status)}</td></tr>`))}</div>
+ <div class="section-heading"><h2>有标准答案的 RAG 问题</h2><span class="tiny">${r.length} 道 · 固定标注</span></div><div class="card panel">${table(['测试 ID / 问题','正确文件','文件命中','正确 Chunk','答案','查看'],r.map(x=>{const gold=DATA.documents.find(f=>f.id===x.gold_document_id);return `<tr class="clickable" data-ragcase="${x.id}"><td class="dark">${x.id} · ${e(x.query.slice(0,18))}…</td><td>${e(gold?.filename||'—')}</td><td>${tag(x.file_hit?'success':'failed',x.file_hit?'正确':'未命中')}</td><td>${tag(x.chunk_hit?'success':'failed',x.chunk_hit?'正确':'失败')}</td><td>${tag(x.answer_correct?'success':'failed',x.answer_correct?'正确':'失败')}</td><td style="color:#8567b7">查看原始标签 →</td></tr>`}))}</div>`}
+function agentsPage(){const d=filtered(),plans=d.plans;const modes=[['workflow','Workflow','#a7abc3'],['single','单 Agent','#8d77c1'],['multi','多 Agent','#7bafa3']];const rows=modes.map(([mode,name,color])=>{const xs=plans.filter(x=>x.mode===mode);return {mode,name,color,n:xs.length,pass:xs.filter(x=>x.success).length,tokens:Math.round(sum(xs,x=>x.tokens)/Math.max(1,xs.length)),latency:sum(xs,x=>x.latency_s)/Math.max(1,xs.length),simple:xs.filter(x=>x.complexity==='简单'&&x.success).length,complex:xs.filter(x=>x.complexity==='复杂'&&x.success).length}});
+ return `<h1 class="page-title">Workflow / Agent 协作评测</h1><p class="page-sub">12 个完全相同的规划场景 × 3 种运行模式。公平比较任务结果、时延与 Token；模式并非越复杂越好。</p>
+ <div class="sample">严格对照：三种模式使用同一输入快照（SNAP-ID）和相同成功判定；每组 12 个用例，简单任务 6 个、复杂任务 6 个。合成标签不是模型实测。</div>
+ <div class="grid cols-half"><div class="card panel">${boxTitle('同题任务完成率','36 条配对运行结果；多 Agent 并非始终更好')}${rows.map(x=>`<div class="chartrow" style="margin:19px 0"><span><b>${x.name}</b></span><div class="progress"><div class="bar" style="width:${pct(x.pass,x.n)}%;background:${x.color}"></div></div><span>${x.pass}/${x.n}</span></div>`).join('')}
+ <div class="source-box">简单 6 题：Workflow ${rows[0].simple}/6，单 Agent ${rows[1].simple}/6，多 Agent ${rows[2].simple}/6；复杂 6 题分别为 ${rows[0].complex}/6、${rows[1].complex}/6、${rows[2].complex}/6。</div></div>
+ <div class="card panel">${boxTitle('代价与性能','按每个场景的所有模型调用汇总')}${table(['模式','平均耗时','平均 Token','成功数'],rows.map(x=>`<tr><td class="dark">${x.name}</td><td>${round(x.latency,2)} s</td><td>${humanNum(x.tokens)}</td><td>${x.pass}/${x.n}</td></tr>`))}<div class="source-box">多 Agent 可能在复杂问题中增加覆盖，但也增加 Token、协调开销与失败点。实际采用应以对照评测为准。</div></div></div>
+ <div class="section-heading"><h2>12 个共用规划场景</h2><div class="tabs">${[['all','全部'],['简单','简单任务'],['复杂','复杂任务']].map(x=>`<button class="tab ${planState===x[0]?'active':''}" data-plan="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+ <div class="card panel">${table(['场景','类别','Workflow','单 Agent','多 Agent','数据快照'],DATA.planning_evals.filter(x=>x.mode==='single'&&(planState==='all'||x.complexity===planState)&&(filter==='all'||x.user_id===filter)).map(x=>{const pair=m=>DATA.planning_evals.find(y=>y.scenario_id===x.scenario_id&&y.mode===m);return `<tr class="clickable" data-planid="${x.scenario_id}"><td class="dark">${e(x.scenario)}</td><td>${e(x.complexity)}</td>${modes.map(z=>`<td>${tag(pair(z[0]).success?'success':'failed',pair(z[0]).success?'通过':'未通过')}</td>`).join('')}<td>${x.snapshot_id}</td></tr>`}))}</div>
+ <div class="section-heading"><h2>近期规划轨迹</h2><a href="#" class="link" data-page="traces">查看全部轨迹 →</a></div><div class="card panel">${buildTraceTable(d.traces.filter(x=>x.mode==='single'||x.mode==='multi').slice(0,6))}</div>`}
+function buildTraceTable(traces){return table(['运行 ID','用户 / 请求','执行方式','耗时','状态','详情'],traces.map(x=>`<tr class="clickable" data-trace="${x.id}"><td class="dark">${x.id}</td><td>${e(userName(x.user_id))} · ${e(x.title)}</td><td>${e({single:'单 Agent',multi:'多 Agent',workflow:'Workflow',rag:'RAG'}[x.mode])}</td><td>${round(x.duration_ms/1000,2)} s</td><td>${tag(x.status)}</td><td style="color:#8d6cc1">查看步骤 →</td></tr>`))}
+function evalPage(){const d=filtered(),allRag=d.rag,allPlans=d.plans;const rows=[...allRag.map(x=>({id:x.id,type:'RAG',name:x.query,user_id:x.user_id,passed:x.answer_correct,method:'标准答案 + 证据核对',data:x})),...allPlans.map(x=>({id:x.id,type:{workflow:'Workflow',single:'单 Agent',multi:'多 Agent'}[x.mode],name:x.scenario,user_id:x.user_id,passed:x.success,method:'统一规划约束规则',data:x}))].filter(x=>evalState==='all'||x.type===evalState);
+ const errorN=rows.filter(x=>!x.passed).length;return `<h1 class="page-title">评测实验室</h1><p class="page-sub">管理预置用例、统一评分口径、失败归因与可复现结果；当前没有用户上传真实评测数据。</p>
+ <div class="grid kpi">${kpi('RAG 标注用例',allRag.length,'文档命中、段落命中、答案与引用','▤')}${kpi('规划场景',new Set(allPlans.map(x=>x.scenario_id)).size,'相同输入分别测试 3 模式','◎')}${kpi('规划对照运行',allPlans.length,'12 个场景 × 3 种模式','↔')}${kpi('当前筛选失败记录',errorN,`${rows.length} 条记录中的失败数`,'!')}</div>
+ <div class="card panel">${boxTitle('评测用例及结果','点击任意一行，查看标准答案、执行标签和错误解释',`<div class="tabs">${[['all','全部'],['RAG','RAG'],['Workflow','Workflow'],['单 Agent','单 Agent'],['多 Agent','多 Agent']].map(x=>`<button class="tab ${evalState===x[0]?'active':''}" data-eval="${x[0]}">${x[1]}</button>`).join('')}</div>`)}
+ ${table(['测试编号','所属用户','评测类别','测试内容','判定','标签方法'],rows.map(x=>`<tr class="clickable" data-evalitem="${x.id}"><td class="dark">${x.id}</td><td>${e(userName(x.user_id))}</td><td>${x.type}</td><td>${e(x.name.slice(0,37))}</td><td>${tag(x.passed?'success':'failed',x.passed?'通过':'失败')}</td><td>${x.method}</td></tr>`))}</div>
+ <div class="callout"><strong>如何真正验收？</strong> 先冻结用例、标准答案与输入快照，真实执行后保存模型和工具版本，再计算成功率。这里的“标准答案 / 执行结果”是我们人工构造的模拟标签，不应声称是 DeepSeek 或 V1.7 在生产环境的能力。</div>`}
+function tracePage(){const d=filtered();return `<h1 class="page-title">请求轨迹与过程观测</h1><p class="page-sub">以 trace_id 串联检索、工具调用、规划、审核和草稿，每一步有耗时及状态。可逐条查看预置日志。</p>
+ <div class="grid kpi">${kpi('冻结轨迹条数',d.traces.length,'固定的历史回放快照','≡')}${kpi('成功轨迹',d.traces.filter(x=>x.status==='success').length,'状态字段标注为 success','✓')}${kpi('错误轨迹',d.traces.filter(x=>x.status==='failed').length,'可打开定位失败步骤','!')}${kpi('待审核结果',d.traces.filter(x=>x.status==='review_required').length,'仅输出草稿，不自动写入','◇')}</div>
+ <div class="card panel">${boxTitle('运行日志','点击任意日志行，展开完整工具步骤与耗时','<span class="tag">可点击追踪</span>')}${buildTraceTable(d.traces)}</div>
+ <div class="callout"><strong>正式版实时观测：</strong>每次请求先创建 trace_id，再由后端逐步写入 trace_event。UI 使用 Supabase Realtime 或轮询更新状态，最后追加答案质量和人工审批结果。本演示仅回放既有冻结轨迹，不产生新请求。</div>`}
+function safetyPage(){const d=filtered(),app=d.approvals;return `<h1 class="page-title">权限、审批与变更审计</h1><p class="page-sub">多用户工作台必须保证账号数据隔离；任何 Agent 的写入建议都需要真实的服务端人工审批。</p>
+ <div class="grid kpi">${kpi('审批草稿',app.length,'仅对应合成草稿集合','▤')}${kpi('已批准写入',app.filter(x=>x.status==='approved').length,'模拟审批记录','✓')}${kpi('拦截事件',d.security.length,'全部为虚构拦截样例','◇')}${kpi('未授权成功写入',0,'合成数据标注 0；非安全证明','◎')}</div>
+ <div class="grid cols-half"><div class="card panel">${boxTitle('人工审批状态','同一草稿流程下的不同操作结果')}${['approved','pending','rejected'].map(st=>pbar(({approved:'已批准',pending:'待批准',rejected:'已拒绝'})[st],app.filter(x=>x.status===st).length,Math.max(1,app.length),({approved:'#85b19b',pending:'#d8b47f',rejected:'#d68b97'})[st])).join('')}
+ <div class="source-box">审批执行与撤销需要复用现有工作台的服务端变更 RPC；评测后台只能读取审计记录，不能自行发起业务写入。</div></div>
+ <div class="card panel">${boxTitle('安全约束检查','生产验收的核心禁止条件')}${[['用户级隔离','RLS、JWT/用户归属校验'],['敏感凭据','只存在服务端，前端不能读取'],['计划写入','草稿批准后允许执行'],['回放能力','保留修订号、变更前后记录'],['异常处理','失败时不执行部分写入']].map(x=>`<div class="detail-line"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('')}</div></div>
+ <div class="section-heading"><h2>安全事件（模拟）</h2><span class="tiny">仅用于演示异常处理界面</span></div><div class="card panel">${table(['时间','用户','事件','结果','防护机制'],d.security.map(x=>`<tr><td>${e(x.at)}</td><td>${e(userName(x.user_id))}</td><td class="dark">${e(x.event)}</td><td>${tag('failed','已阻断')}</td><td>${e(x.details)}</td></tr>`))}</div>`}
+function showDetail(type,id){let title='',sub='固定合成演示记录',html='';const line=(name,value)=>`<div class="detail-line"><span>${e(name)}</span><b>${e(value)}</b></div>`;
+ if(type==='trace'){const x=DATA.traces.find(x=>x.id===id);if(!x)return;title=x.id+' · 轨迹详情';sub=x.title;html=line('模拟用户',userName(x.user_id))+line('模式',x.mode)+line('开始时间',x.started_at)+line('总耗时',(x.duration_ms/1000).toFixed(2)+' 秒')+line('Token',String(x.tokens))+line('最终状态',x.status)+`<h3 style="margin:22px 0 13px">执行步骤</h3>${x.steps.map(s=>`<div class="step"><span class="step-num">${s.n}</span><div><b>${e(s.name)}</b><div class="muted">${e(s.status)}</div></div><span>${s.duration_ms}ms</span></div>`).join('')}<div class="source-box">日志为冻结合成 Trace，不能用于证明真实模型或工具调用成功。</div>`}
+ if(type==='file'){const x=DATA.documents.find(x=>x.id===id);if(!x)return;title=x.filename;sub=`文件 ${x.id} · ${userName(x.user_id)}`;html=line('上传时间',x.uploaded_at)+line('学习日期',x.study_date)+line('文件大小',Math.round(x.bytes/1024)+' KB')+line('索引状态',x.status)+line('已完成 Chunk',`${x.indexed_chunks}/${x.expected_chunks}`)+line('内容分类',x.kind)+`<div class="source-box">${e(x.error||'示例文件只包含元信息，不包含真实文档正文。')}</div>`}
+ if(type==='ragcase'){const x=DATA.rag_cases.find(x=>x.id===id);if(!x)return;const f=DATA.documents.find(y=>y.id===x.gold_document_id),r=DATA.documents.find(y=>y.id===x.retrieved_document_id);title=x.id+' · RAG 评测';sub=x.query;html=line('真实标准答案',x.reference_answer)+line('正确文件',f?.filename||'无')+line('模型召回文件',r?.filename||'未召回')+line('正确文件命中',x.file_hit?'通过':'失败')+line('正确 Chunk 命中',x.chunk_hit?'通过':'失败')+line('回答正确',x.answer_correct?'通过':'失败')+line('引用正确',!x.has_citation?'本轮未引用':x.citation_correct?'通过':'错误')+line('生成耗时',x.latency_s+' s')+`<div class="source-box">${e(x.failure_reason||'此例通过对应的固定标签判定。')}<br/>标签方法：${e(x.evaluation_method)}</div>`}
+ if(type==='plan'){const arr=DATA.planning_evals.filter(x=>x.scenario_id===id);if(!arr.length)return;const a=arr[0];title=a.scenario;sub='三种模式同一场景与快照 '+a.snapshot_id;html=line('复杂度',a.complexity)+line('数据快照',a.snapshot_id)+arr.map(x=>`<h3 style="margin:23px 0 7px">${{workflow:'Workflow',single:'单 Agent',multi:'多 Agent'}[x.mode]}</h3>${line('判定',x.success?'通过':'失败')}${line('模型 Token',x.tokens)}${line('延迟',x.latency_s+' s')}${line('工具次数',x.tool_calls)}${line('失败原因',x.error||'无')}`).join('')+`<div class="source-box">每个模式都使用相同快照与判定规则。此处是人为标注的固定示例，不是实际性能排名。</div>`}
+ if(type==='evalitem'){if(id.startsWith('RAG-'))return showDetail('ragcase',id);const x=DATA.planning_evals.find(x=>x.id===id);if(x)return showDetail('plan',x.scenario_id)}
+ $('#detailTitle').textContent=title;$('#detailSub').textContent=sub;$('#detailContent').innerHTML=html;$('#overlay').classList.add('open');}
+function render(){const d=filtered();const views={overview,user: userPage,users:userPage,rag:ragPage,agents:agentsPage,eval:evalPage,traces:tracePage,safety:safetyPage};$('#view').innerHTML=(views[page]||overview)();$('#crumb').textContent=NAMES[page];document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.page===page));}
+function navigate(p){page=p;render();window.scrollTo({top:0,behavior:'instant'})}
+DATA.users.forEach(u=>{const op=document.createElement('option');op.value=u.id;op.textContent=`${u.name} · ${u.focus}`;$('#userFilter').appendChild(op)});
+$('#userFilter').addEventListener('change',ev=>{filter=ev.target.value;render()});
+$('#nav').addEventListener('click',ev=>{const x=ev.target.closest('[data-page]');if(x)navigate(x.dataset.page)});
+document.body.addEventListener('click',ev=>{const x=ev.target.closest('[data-page],[data-user],[data-trace],[data-file],[data-ragcase],[data-planid],[data-evalitem],[data-rag],[data-eval],[data-plan]');if(!x)return;
+ if(x.tagName==='A')ev.preventDefault();if(x.dataset.page)return navigate(x.dataset.page);if(x.dataset.user){filter=x.dataset.user;$('#userFilter').value=filter;return navigate('users')}
+ if(x.dataset.trace)return showDetail('trace',x.dataset.trace);if(x.dataset.file)return showDetail('file',x.dataset.file);if(x.dataset.ragcase)return showDetail('ragcase',x.dataset.ragcase);if(x.dataset.planid)return showDetail('plan',x.dataset.planid);if(x.dataset.evalitem)return showDetail('evalitem',x.dataset.evalitem);
+ if(x.dataset.rag){ragState=x.dataset.rag;return render()}if(x.dataset.eval){evalState=x.dataset.eval;return render()}if(x.dataset.plan){planState=x.dataset.plan;return render()}
+});
+$('#overlay').addEventListener('click',ev=>{if(ev.target.id==='overlay')$('#overlay').classList.remove('open')});$('#closeDrawer').addEventListener('click',()=>$('#overlay').classList.remove('open'));window.addEventListener('keydown',e=>{if(e.key==='Escape')$('#overlay').classList.remove('open')});
+$('#exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(DATA,null,2)],{type:'application/json;charset=utf-8'});const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download='little_ai_fixed_synthetic_10_users.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+render();</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "name": "little-by-little-workbench",
+  "private": true,
+  "version": "1.7.0-rc.1",
+  "scripts": {
+    "test": "node tests/v16/test_contract.cjs && node tests/v16/test_end_to_end_mock.cjs && node tests/v17/test_contract.cjs && node tests/v17/test_mock_run.cjs"
+  }
+}

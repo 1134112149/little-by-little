@@ -1,0 +1,56 @@
+name: Little by Little RAG Worker
+
+on:
+  workflow_dispatch:
+  # Enable only after adding repository secrets and validating the worker:
+  # schedule:
+  #   - cron: '17 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: llb-v15-index-worker
+  cancel-in-progress: false
+
+env:
+  SUPABASE_URL: https://nekqjecuxzblnqnkxbjw.supabase.co
+  EXPECTED_SUPABASE_PROJECT_REF: nekqjecuxzblnqnkxbjw
+
+jobs:
+  queue-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      needs_worker: ${{ steps.preflight.outputs.needs_worker }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pending or stalled jobs without installing Docling
+        id: preflight
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python3 worker/check_pending.py
+
+  index-documents:
+    needs: queue-check
+    if: needs.queue-check.outputs.needs_worker == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: worker/requirements.txt
+      - name: Install Docling Worker dependencies
+        run: python -m pip install -r worker/requirements.txt
+      - name: Run indexing batch
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+          STALE_AFTER_MINUTES: '120'
+          MAX_ATTEMPTS: '3'
+          TOKENIZERS_PARALLELISM: 'false'
+          OMP_NUM_THREADS: '2'
+        run: python worker/worker.py --max-jobs 2
