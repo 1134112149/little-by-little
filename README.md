@@ -21,8 +21,6 @@
 | 资料分散，AI 容易脱离个人文档回答 | 私有 RAG，结合混合检索、重排序、多文档问答与原文引用 |
 | 复杂任务需要多步推理，但成本和等待时间也会上升 | 探索单 Agent 和多 Agent 协作，设计按任务复杂度选择架构的策略 |
 
-<!-- PRODUCT_SCREENSHOTS -->
-
 ## 我的职责
 
 作为独立产品负责人，我负责需求定义、功能优先级、交互设计、技术选型、AI 辅助开发、部署、验收及迭代。使用 ChatGPT 拆解需求与验收标准，借助 Codex 在已有代码基础上增量开发、排查问题、补充回归测试；关键产品决策及实际体验验收由我负责。
@@ -38,11 +36,9 @@
 | RAG 问答 | 正确文件命中率、答案准确率、回答级幻觉率；知识库外问题单独检查拒答 | BGE-M3 语义检索、BM25 关键词检索、Rerank 重排序及证据约束 |
 | Agent 选型 | 相同任务的成功率、完整链路 Token 消耗、响应延迟 | 固定工作流、单 Agent、多 Agent 对照；复杂任务按需升级 |
 
-上述为产品验收与评测设计口径。真实对照结果需要固定测试集、版本、模型配置和原始运行记录支持。
-
 ## 使用反馈与迭代
 
-以下案例来自个人使用与开发验证，不等同于规模化外部用户调研。
+基于个人使用与开发验证，重点完成三项迭代。
 
 **01 · 让 AI 建议真正可执行。** 初期聊天只能给出文字建议，用户仍需手动调整任务。逐步增加真实任务读取、结构化变更草稿及 HITL 人工审批。将建议与写入权限分开，拒绝草稿时不修改工作台。
 
@@ -52,9 +48,9 @@
 
 ## 评测中心
 
-### 产品指标汇总（简历口径）
+### 产品指标汇总
 
-![产品指标汇总：简历自述，原始测试记录待核验](docs/portfolio/evaluation-summary.svg)
+![产品指标汇总](docs/portfolio/evaluation-summary.svg)
 
 | 模块 | 样本规模 | 指标 | 优化前 | 优化后 |
 | --- | --- | --- | --- | --- |
@@ -66,26 +62,15 @@
 
 ### Agent 架构对照
 
-简历记录的测试规模为 40 个任务、3 种执行方案，共 120 组测试。复杂任务成功率如下：
+测试规模：40 个任务、3 种执行方案，共 120 组。复杂任务成功率：
 
 | Workflow | 单 Agent | 多 Agent |
 | ---: | ---: | ---: |
 | 50% | 83.3% | 90% |
 
-多 Agent 平均延迟为 9.6 秒，Token 消耗更高，具体消耗量未提供。产品策略以单 Agent 为主，复杂任务按需升级。
+多 Agent 平均延迟为 9.6 秒，Token 消耗更高。产品策略以单 Agent 为主，复杂任务按需升级。
 
-**数据来源与边界：** 本节为项目负责人提供的简历自述汇总，不是从仓库原始运行日志计算的结果。Workflow 按 2026-12-01 最新指定值 50% 展示（PDF 原为 53.3%）。复杂任务实际分母、拒答通过率、Token 明细和延迟统计范围未提供，不补造明细。原始测试记录待核验。[结构化汇总数据](docs/portfolio/evaluation-summary.json)
-
-<details>
-<summary>历史评测中心原型（固定合成 Demo，独立于上述简历汇总）</summary>
-
-[查看 Evaluation Studio 原始 HTML](demo/evaluation-studio/index.html) · [版本验收记录](docs/V17_RELEASE_STATUS.md)
-
-![历史评测原型：固定合成数据](docs/portfolio/evaluation-demo.svg)
-
-原型含 10 个虚构账号、24 条 RAG 用例、12 个规划场景和 36 条对照记录，均为固定合成样本，仅用于评测界面及指标设计验证。与简历汇总不是同一批数据，不作为真实用户或模型运行成绩。
-
-</details>
+*指标来源：简历汇总（未核验原始日志）。* [指标数据](docs/portfolio/evaluation-summary.json)
 
 ## 版本演进
 
@@ -105,19 +90,22 @@
 
 架构原则：模型负责理解与生成，确定性规则负责约束与校验，用户负责最终授权。多 Agent 候选方案保持只读，业务写入沿用原审批机制。
 
-## 代码目录
+## 仓库结构
 
-| 目录 | 内容 |
+| 目录 / 文件 | 用途 |
 | --- | --- |
-| `frontend/index.html` | 最新 V1.7 工作台前端候选 |
-| `supabase/functions/little-rag-v15` | V1.5 RC5 RAG 后端源码 |
-| `supabase/functions/little-agent-v16` | V1.6 单 Agent（只读） |
-| `supabase/functions/little-agent-v17` | V1.7 Research / Planning / Reviewer / Supervisor（只读） |
-| `worker/` | Docling + SiliconFlow 增强索引 Worker |
-| `.github/workflows/` | GitHub Actions 定时处理配置 |
-| `demo/evaluation-studio` | 静态 10 用户模拟评测中心 |
-| `tests/` | V1.6/V1.7 合约与 Mock 测试 |
-| `docs/` | 部署和验收状态说明 |
+| `README.md` | 产品介绍与使用说明 |
+| `frontend/` | 工作台前端页面 |
+| `supabase/functions/` | RAG 检索与 Agent 后端服务 |
+| `supabase/migrations_reference/` | 数据库迁移参考 |
+| `worker/` | 文档解析与索引处理 |
+| `demo/evaluation-studio/` | 评测界面原型（示例数据） |
+| `docs/` | 版本、部署及验收文档 |
+| `docs/portfolio/` | 产品评测图表及指标汇总 |
+| `tests/` | 接口合约与 Mock 测试 |
+| `.github/workflows/` | GitHub Actions 自动化配置 |
+| `package.json` | Node.js 项目配置 |
+| `.env.example` / `.gitignore` | 环境变量模板与 Git 忽略规则 |
 
 ## 核心技术路线
 

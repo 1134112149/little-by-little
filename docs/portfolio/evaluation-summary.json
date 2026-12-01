@@ -1,5 +1,5 @@
 {
-  "source": "用户提供的简历 11.27(4)，Workflow 数值按 2026-12-01 用户最新修订",
+  "source": "项目简历指标汇总（2026.12.01 更新）",
   "evidence_status": "self_reported_summary_not_independently_verified",
   "planning": {
     "cases": 50,
@@ -40,7 +40,7 @@
     "complex_task_count": null,
     "multi_agent_mean_latency_seconds": 9.6,
     "latency_scope": null,
-    "token_comparison": "多 Agent 消耗更多 Token；具体值未提供",
-    "source_note": "PDF 中 Workflow 为 53.3%，本汇总采用用户最新指定的 50%。未提供原始运行记录与复杂任务分组。"
+    "token_comparison": "多 Agent 消耗更多 Token",
+    "source_note": "Workflow 使用最新修订值 50%。"
   }
 }

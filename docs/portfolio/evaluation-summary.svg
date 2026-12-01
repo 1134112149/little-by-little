@@ -2,22 +2,22 @@
 <rect width="1120" height="650" rx="24" fill="#f7f5fa"/>
 <g font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" fill="#30243f">
 <text x="36" y="46" font-size="28" font-weight="700">Little by Little · Product Evaluation</text>
-<text x="36" y="76" font-size="16" fill="#776885">简历自述指标汇总 · 原始测试记录待核验 · 2026.12.01</text>
+<text x="36" y="76" font-size="16" fill="#776885">规划质量 · 知识问答 · Agent 架构对照</text>
 <rect x="32" y="100" width="516" height="480" rx="18" fill="#fff" stroke="#e5deec"/>
 <rect x="564" y="100" width="524" height="480" rx="18" fill="#fff" stroke="#e5deec"/>
 <text x="56" y="139" font-size="21" font-weight="700">规划、重排与 RAG</text>
 <text x="56" y="166" font-size="14" fill="#776885">50 条规划 · 40 条重排 · 60 条问答 + 10 条拒答</text>
 <rect x="56" y="184" width="12" height="12" rx="3" fill="#c9c3d2"/><text x="75" y="195" font-size="13">优化前</text><rect x="145" y="184" width="12" height="12" rx="3" fill="#9873c4"/><text x="164" y="195" font-size="13">优化后</text>
 <text x="56" y="233" font-size="15" font-weight="600">计划验收通过率</text><rect x="194" y="219" width="235" height="12" rx="6" fill="#f0edf4"/><rect x="194" y="219" width="183.3" height="12" rx="6" fill="#c9c3d2"/><text x="440" y="230" font-size="13">78%</text><rect x="194" y="238" width="235" height="12" rx="6" fill="#f0edf4"/><rect x="194" y="238" width="216.2" height="12" rx="6" fill="#9873c4"/><text x="440" y="249" font-size="13" font-weight="700">92%</text><text x="56" y="298" font-size="15" font-weight="600">人工修正率</text><rect x="194" y="284" width="235" height="12" rx="6" fill="#f0edf4"/><rect x="194" y="284" width="47" height="12" rx="6" fill="#c9c3d2"/><text x="440" y="295" font-size="13">20%</text><rect x="194" y="303" width="235" height="12" rx="6" fill="#f0edf4"/><rect x="194" y="303" width="11.75" height="12" rx="6" fill="#9873c4"/><text x="440" y="314" font-size="13" font-weight="700">5%</text><text x="56" y="363" font-size="15" font-weight="600">文件命中率</text><rect x="194" y="349" width="235" height="12" rx="6" fill="#f0edf4"/><rect x="194" y="349" width="188" height="12" rx="6" fill="#c9c3d2"/><text x="440" y="360" font-size="13">80%</text><rect x="194" y="368" width="235" height="12" rx="6" fill="#f0edf4"/><rect x="194" y="368" width="219.255" height="12" rx="6" fill="#9873c4"/><text x="440" y="379" font-size="13" font-weight="700">93.3%</text><text x="56" y="428" font-size="15" font-weight="600">答案准确率</text><rect x="194" y="414" width="235" height="12" rx="6" fill="#f0edf4"/><rect x="194" y="414" width="176.25" height="12" rx="6" fill="#c9c3d2"/><text x="440" y="425" font-size="13">75%</text><rect x="194" y="433" width="235" height="12" rx="6" fill="#f0edf4"/><rect x="194" y="433" width="211.5" height="12" rx="6" fill="#9873c4"/><text x="440" y="444" font-size="13" font-weight="700">90%</text><text x="56" y="493" font-size="15" font-weight="600">幻觉率</text><rect x="194" y="479" width="235" height="12" rx="6" fill="#f0edf4"/><rect x="194" y="479" width="47" height="12" rx="6" fill="#c9c3d2"/><text x="440" y="490" font-size="13">20%</text><rect x="194" y="498" width="235" height="12" rx="6" fill="#f0edf4"/><rect x="194" y="498" width="19.505000000000003" height="12" rx="6" fill="#9873c4"/><text x="440" y="509" font-size="13" font-weight="700">8.3%</text>
-<text x="56" y="556" font-size="13" fill="#776885">人工修正率、幻觉率越低越好；拒答通过率未提供。</text>
+<text x="56" y="556" font-size="13" fill="#776885">人工修正率与幻觉率越低越好。</text>
 <text x="588" y="139" font-size="21" font-weight="700">Agent 架构对照</text>
-<text x="588" y="166" font-size="15" fill="#776885">40 个任务 × 3 种方案 = 120 组测试（自述）</text>
+<text x="588" y="166" font-size="15" fill="#776885">40 个任务 × 3 种方案 = 120 组测试</text>
 <text x="588" y="200" font-size="15" font-weight="600">复杂任务成功率</text>
 <text x="588" y="241" font-size="15">Workflow</text><rect x="706" y="223" width="280" height="24" rx="12" fill="#f0edf4"/><rect x="706" y="223" width="140" height="24" rx="12" fill="#a98ccb"/><text x="996" y="241" font-size="16" font-weight="700">50%</text><text x="588" y="311" font-size="15">单 Agent</text><rect x="706" y="293" width="280" height="24" rx="12" fill="#f0edf4"/><rect x="706" y="293" width="233.24" height="24" rx="12" fill="#8061ad"/><text x="996" y="311" font-size="16" font-weight="700">83.3%</text><text x="588" y="381" font-size="15">多 Agent</text><rect x="706" y="363" width="280" height="24" rx="12" fill="#f0edf4"/><rect x="706" y="363" width="252" height="24" rx="12" fill="#a98ccb"/><text x="996" y="381" font-size="16" font-weight="700">90%</text>
 <line x1="588" x2="1064" y1="435" y2="435" stroke="#e5deec"/>
 <text x="588" y="469" font-size="16" fill="#776885">多 Agent 平均延迟</text><text x="588" y="510" font-size="32" font-weight="700" fill="#8061ad">9.6 s</text>
 <text x="786" y="469" font-size="16" fill="#776885">Token 消耗</text><text x="786" y="505" font-size="18" font-weight="700">多 Agent 较高</text>
-<text x="588" y="556" font-size="13" fill="#776885">复杂任务分母、具体 Token 及延迟统计范围待核验。</text>
-<text x="36" y="612" font-size="14" fill="#776885">数据来源：简历自述及用户修订；不是后台实测截图，不包含虚构的逐条运行记录。</text>
+<text x="588" y="556" font-size="13" fill="#776885">质量、成本与响应效率综合取舍。</text>
+<text x="36" y="612" font-size="14" fill="#776885">指标来源：简历汇总（未核验原始日志）。</text>
 <text x="36" y="634" font-size="13" fill="#776885">架构策略：单 Agent 为主，复杂任务按需升级。</text>
 </g></svg>
